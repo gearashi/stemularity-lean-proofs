@@ -6,7 +6,7 @@
 
 **Answer.** Yes, so the conjecture is false (degree 23,437,500).
 
-**Earlier and related work.** K. Muliarchyk (preprint, 2026).
+**Earlier and related work.** K. Muliarchyk (preprint, 2026). [alunik/kourovka-lean](https://github.com/alunik/kourovka-lean) has a separate Lean proof with a different group.
 
 ## Main theorem
 

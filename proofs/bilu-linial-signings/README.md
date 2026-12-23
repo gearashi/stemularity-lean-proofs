@@ -6,7 +6,7 @@
 
 **Answer.** No, for every d ≥ 3.
 
-**Earlier and related work.** Z. Xu, [arXiv:2609.15591](https://arxiv.org/abs/2609.15591) (d = 3), and J. Beiruty, [arXiv:2611.37383](https://arxiv.org/abs/2611.37383).
+**Earlier and related work.** Z. Xu, [arXiv:2609.15591](https://arxiv.org/abs/2609.15591) (d = 3), and J. Beiruty, [arXiv:2611.37383](https://arxiv.org/abs/2611.37383). S. Zhang has an earlier [Lean proof](https://github.com/shengtongz/bilu-linial-opus) that also gives explicit bounds.
 
 ## Main theorems
 

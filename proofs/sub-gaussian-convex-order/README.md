@@ -6,7 +6,7 @@
 
 **Answer.** C = π/2.
 
-**Earlier and related work.** Y. Zhang, [arXiv:2604.26819](https://arxiv.org/abs/2604.26819).
+**Earlier and related work.** Y. Zhang, [arXiv:2604.26819](https://arxiv.org/abs/2604.26819). Google DeepMind has a separate Lean proof in [formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2604.26819).
 
 ## Main theorem
 

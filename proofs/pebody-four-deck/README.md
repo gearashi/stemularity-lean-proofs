@@ -6,7 +6,7 @@
 
 **Answer.** Yes.
 
-**Earlier and related work.** O. Babanskyy ([repository](https://github.com/aconsciousfractal), 2026).
+**Earlier and related work.** O. Babanskyy ([repository](https://github.com/aconsciousfractal), 2026). MatlabMonkey has a separate [Lean proof](https://github.com/MatlabMonkey/pebody-conjecture-lean).
 
 ## Main theorem
 

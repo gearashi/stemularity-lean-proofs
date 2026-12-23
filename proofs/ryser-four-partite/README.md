@@ -6,7 +6,7 @@
 
 **Answer.** Yes.
 
-**Earlier and related work.** P. White, [arXiv:2609.14281](https://arxiv.org/abs/2609.14281); K. Kitamura has a separate [Lean proof](https://github.com/KitaKen1/ryser-4partite-nu3).
+**Earlier and related work.** P. White, [arXiv:2609.14281](https://arxiv.org/abs/2609.14281); K. Kitamura has a [Lean proof](https://github.com/KitaKen1/ryser-4partite-nu3) of the case ν = 3. Google DeepMind has a separate Lean proof in [formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2609.14281).
 
 ## Main theorem
 

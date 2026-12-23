@@ -6,7 +6,7 @@
 
 **Answer.** No for noncommutative rings, every n ≥ 2; yes for commutative rings, n ≥ 3.
 
-**Earlier and related work.** K. Muliarchyk (preprint, 2026) and I. Chinyere, [arXiv:2609.17006](https://arxiv.org/abs/2609.17006). The proof here goes a different way.
+**Earlier and related work.** K. Muliarchyk (preprint, 2026) and I. Chinyere, [arXiv:2609.17006](https://arxiv.org/abs/2609.17006). The proof here goes a different way. Google DeepMind has a separate Lean proof in [formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026/tree/main/arxiv/2609.17006), and [atlas-lean](https://github.com/facebookresearch/atlas-lean) has the case of elementary transvections.
 
 ## Main theorems
 

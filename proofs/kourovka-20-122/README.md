@@ -6,7 +6,7 @@
 
 **Answer.** No to a), b) and c); a group of order 384.
 
-**Earlier and related work.** M. Kinyon and J. Urban, [Results on problems from the Kourovka Notebook](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf), Section 3.38. The example here is smaller.
+**Earlier and related work.** M. Kinyon and J. Urban, [Results on problems from the Kourovka Notebook](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf), Section 3.38. The example here is smaller. [atlas-lean](https://github.com/facebookresearch/atlas-lean) has a separate Lean proof.
 
 ## Main theorems
 
