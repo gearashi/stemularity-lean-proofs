@@ -8,7 +8,7 @@
 
 **Earlier and related work.** M. Brescia, E. Ingrosso and M. Trombetti, [arXiv:2608.16957](https://arxiv.org/abs/2608.16957). [atlas-lean](https://github.com/facebookresearch/atlas-lean) has a separate Lean proof.
 
-## Main theorem
+## Main theorems
 
 `Kourovka119.kourovka_11_9` in [`Kourovka119.lean`](Kourovka119.lean)
 
@@ -16,6 +16,13 @@
 theorem kourovka_11_9 :
     ¬ ∃ (G : Type) (_ : Group G) (_ : Fintype G), ¬ Group.IsSolvable G ∧
       ∃ R : Set (Subgroup G), IsRepSet R ∧ LinearIndepOn ℂ id (indTriv '' R)
+```
+
+`Kourovka119.set_iff_isCyclic` in [`Kourovka119.lean`](Kourovka119.lean)
+
+```lean
+theorem set_iff_isCyclic {R : Set (Subgroup G)} (hR : IsRepSet R) :
+    LinearIndepOn ℂ id (indTriv '' R) ↔ IsCyclic G
 ```
 
 ## Definitions used in the statement

@@ -22,6 +22,13 @@ theorem kourovka_18_48 : orders.Finite
 theorem kourovka_18_48_max : IsGreatest orders 840
 ```
 
+`Kourovka1848.orderOf_dvd_840` in [`Kourovka1848.lean`](Kourovka1848.lean)
+
+```lean
+theorem orderOf_dvd_840 {σ τ : Equiv.Perm ℤ} (hσ : IsClassTransposition σ)
+    (hτ : IsClassTransposition τ) (hfin : IsOfFinOrder (σ * τ)) : orderOf (σ * τ) ∣ 840
+```
+
 ## Definitions used in the statement
 
 From [`Kourovka1848.lean`](Kourovka1848.lean), line 712:

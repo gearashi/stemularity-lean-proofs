@@ -69,7 +69,8 @@
    "Kourovka1013"
   ],
   "theorems": [
-   "Kourovka1013.kourovka_10_13"
+   "Kourovka1013.kourovka_10_13",
+   "Kourovka1013.growth_le_sqrt_three"
   ]
  },
  {
@@ -86,7 +87,9 @@
    "Kourovka1046.Ring"
   ],
   "theorems": [
-   "Kourovka1046.problem_10_46_false"
+   "Kourovka1046.problem_10_46_false",
+   "Kourovka1046.exists_counterexample'",
+   "Kourovka1046.commutative_case"
   ]
  },
  {
@@ -98,7 +101,8 @@
    "Kourovka119"
   ],
   "theorems": [
-   "Kourovka119.kourovka_11_9"
+   "Kourovka119.kourovka_11_9",
+   "Kourovka119.set_iff_isCyclic"
   ]
  },
  {
@@ -110,7 +114,8 @@
    "Kourovka11116"
   ],
   "theorems": [
-   "Kourovka11116.kourovka_11_116"
+   "Kourovka11116.kourovka_11_116",
+   "Kourovka11116.dimension_le"
   ]
  },
  {
@@ -161,7 +166,8 @@
   ],
   "theorems": [
    "Kourovka14103.kourovka_14_103_english",
-   "Kourovka14103.kourovka_14_103_russian"
+   "Kourovka14103.kourovka_14_103_russian",
+   "Kourovka14103.printed_example_fails"
   ]
  },
  {
@@ -224,7 +230,8 @@
   ],
   "theorems": [
    "Kourovka1848.kourovka_18_48",
-   "Kourovka1848.kourovka_18_48_max"
+   "Kourovka1848.kourovka_18_48_max",
+   "Kourovka1848.orderOf_dvd_840"
   ]
  },
  {
@@ -339,7 +346,8 @@
    "Kourovka2027"
   ],
   "theorems": [
-   "Kourovka2027.kourovka_20_27"
+   "Kourovka2027.kourovka_20_27",
+   "Kourovka2027.kourovka_20_27_every_prime"
   ]
  },
  {
@@ -421,7 +429,8 @@
    "PowerGraph2124.Sanity"
   ],
   "theorems": [
-   "Kourovka2124.kourovka_21_24"
+   "Kourovka2124.kourovka_21_24",
+   "Kourovka2124.isChordal_of_isCograph"
   ]
  },
  {
@@ -913,7 +922,8 @@
    "SymmetricRankLogConcave"
   ],
   "theorems": [
-   "SymmetricRank.theoremDB_P2598"
+   "SymmetricRank.theoremDB_P2598",
+   "SymmetricRank.symmetric_binary_strict_logConcave"
   ]
  },
  {
@@ -1225,7 +1235,8 @@
    "LeeRips074"
   ],
   "theorems": [
-   "leeRips_seven"
+   "leeRips_seven",
+   "leeRips_homotopyEquiv_torus"
   ]
  },
  {

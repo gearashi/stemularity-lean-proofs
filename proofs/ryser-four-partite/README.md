@@ -4,7 +4,7 @@
 
 **In short.** Does every 4-partite 4-uniform hypergraph with matching number 2 have a cover of 6 vertices?
 
-**Answer.** Yes, and 6 is sharp.
+**Answer.** Yes.
 
 **Earlier and related work.** P. White, [arXiv:2609.14281](https://arxiv.org/abs/2609.14281); K. Kitamura has a separate [Lean proof](https://github.com/KitaKen1/ryser-4partite-nu3).
 

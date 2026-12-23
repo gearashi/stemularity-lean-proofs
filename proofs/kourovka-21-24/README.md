@@ -8,13 +8,20 @@
 
 **Earlier and related work.** M. Rundström (note, January 2026), then W. van Doorn, E. Judin, P. Monticone and D. Morrison, [arXiv:2607.17477](https://arxiv.org/abs/2607.17477), Theorem 7.1.
 
-## Main theorem
+## Main theorems
 
 `Kourovka2124.kourovka_21_24` in [`PowerGraph2124.lean`](PowerGraph2124.lean)
 
 ```lean
 theorem kourovka_21_24 :
     ∀ (G : Type*) [Group G] [Finite G], IsCograph (powerGraph G) → IsChordal (powerGraph G)
+```
+
+`Kourovka2124.isChordal_of_isCograph` in [`PowerGraph2124.lean`](PowerGraph2124.lean)
+
+```lean
+theorem isChordal_of_isCograph (G : Type*) [Group G] (h : IsCograph (powerGraph G)) :
+    IsChordal (powerGraph G)
 ```
 
 ## Definitions used in the statement

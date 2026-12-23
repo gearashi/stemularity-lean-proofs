@@ -8,12 +8,29 @@
 
 **Earlier and related work.** K. Muliarchyk (preprint, 2026) and I. Chinyere, [arXiv:2609.17006](https://arxiv.org/abs/2609.17006). The proof here goes a different way.
 
-## Main theorem
+## Main theorems
 
 `Kourovka1046.problem_10_46_false` in [`Kourovka1046/Main.lean`](Kourovka1046/Main.lean)
 
 ```lean
 theorem problem_10_46_false : ¬ Problem_10_46
+```
+
+`Kourovka1046.exists_counterexample'` in [`Kourovka1046/Main.lean`](Kourovka1046/Main.lean)
+
+```lean
+theorem exists_counterexample' (n : ℕ) (hn : 2 ≤ n) :
+    ∃ (R : Type) (_ : Ring R) (_ : Nontrivial R) (σ : GL (Fin n) R),
+      ∀ τ₁ τ₂ : GL (Fin n) R, IsTransvection τ₁ → IsTransvection τ₂ →
+        ¬ IsUnipotent ((σ⁻¹ * τ₁⁻¹ * σ * τ₁)⁻¹ * τ₂⁻¹ * (σ⁻¹ * τ₁⁻¹ * σ * τ₁) * τ₂)
+```
+
+`Kourovka1046.commutative_case` in [`Kourovka1046/Commutative.lean`](Kourovka1046/Commutative.lean)
+
+```lean
+theorem commutative_case (R : Type*) [CommRing R] [Nontrivial R] (n : ℕ) (hn : 3 ≤ n)
+    (σ : GL (Fin n) R) : ∃ τ₁ τ₂ : GL (Fin n) R, IsTransvection τ₁ ∧ IsTransvection τ₂ ∧
+      comm (comm σ τ₁) τ₂ = 1
 ```
 
 ## Definitions used in the statement

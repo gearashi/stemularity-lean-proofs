@@ -8,7 +8,7 @@
 
 **Earlier and related work.** B. Sambale (letter of 2022, cited in the Notebook). [atlas-lean](https://github.com/facebookresearch/atlas-lean) has a separate Lean proof.
 
-## Main theorem
+## Main theorems
 
 `Kourovka2027.kourovka_20_27` in [`Kourovka2027.lean`](Kourovka2027.lean)
 
@@ -17,6 +17,12 @@ theorem kourovka_20_27 :
     ¬ ∀ (p : ℕ), p.Prime → ∀ (G : Type) [Group G] [Finite G] (g : G),
       (∃ k : ℕ, orderOf g = p ^ k) → (∀ x : G, classPPart p x ≤ classPPart p g) →
         HasNormalPComplement p G
+```
+
+`Kourovka2027.kourovka_20_27_every_prime` in [`Kourovka2027.lean`](Kourovka2027.lean)
+
+```lean
+theorem kourovka_20_27_every_prime {p : ℕ} (hp : p.Prime) : ¬ Question p
 ```
 
 ## Definitions used in the statement
@@ -36,6 +42,15 @@ From [`Kourovka2027.lean`](Kourovka2027.lean), line 28:
 power of `p`. -/
 def HasNormalPComplement (p : ℕ) (G : Type*) [Group G] : Prop :=
   ∃ N : Subgroup G, N.Normal ∧ (Nat.card N).Coprime p ∧ ∃ k : ℕ, N.index = p ^ k
+```
+
+From [`Kourovka2027.lean`](Kourovka2027.lean), line 36:
+
+```lean
+/-- The question of Problem 20.27 for one prime `p`. -/
+def Question (p : ℕ) : Prop :=
+  ∀ (G : Type) [Group G] [Finite G] (g : G), (∃ k : ℕ, orderOf g = p ^ k) →
+    (∀ x : G, classPPart p x ≤ classPPart p g) → HasNormalPComplement p G
 ```
 
 Any other names in these texts are from Mathlib or are defined in the same folder.

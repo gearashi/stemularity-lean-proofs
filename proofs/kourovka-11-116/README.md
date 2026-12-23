@@ -4,17 +4,26 @@
 
 **In short.** Does the subgroup lattice of a Chernikov group without a product of two quasicyclic groups over the same prime have finite dimension?
 
-**Answer.** Yes, at most 2rm.
+**Answer.** Yes; at most 2rm if some subgroup of index m is a direct product of r ≥ 1 quasicyclic groups for different primes.
 
 **Earlier and related work.** M. Kinyon and J. Urban, [Results on problems from the Kourovka Notebook](https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka-mathematics.pdf), Section 3.9. [atlas-lean](https://github.com/facebookresearch/atlas-lean) has a separate Lean proof.
 
-## Main theorem
+## Main theorems
 
 `Kourovka11116.kourovka_11_116` in [`Kourovka11116.lean`](Kourovka11116.lean)
 
 ```lean
 theorem kourovka_11_116 (G : Type u) [Group G] (hG : IsChernikov G) (hsq : ¬ ContainsSquare G) :
     HasFiniteDimension (Subgroup G)
+```
+
+`Kourovka11116.dimension_le` in [`Kourovka11116.lean`](Kourovka11116.lean)
+
+```lean
+theorem dimension_le (G : Type u) [Group G] (N : Subgroup G) [Finite (G ⧸ N)] {r : ℕ} (hr : 0 < r)
+    (p : Fin r → ℕ) (hp : ∀ i, (p i).Prime) (hinj : Function.Injective p)
+    (e : N ≃* Multiplicative (∀ i, Quasicyclic (p i))) :
+    ∃ n : ℕ, n ≤ 2 * r * N.index ∧ HasDimension (Subgroup G) (n : Cardinal.{u})
 ```
 
 ## Definitions used in the statement

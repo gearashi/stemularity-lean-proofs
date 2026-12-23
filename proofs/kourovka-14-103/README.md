@@ -22,6 +22,22 @@ theorem kourovka_14_103_english : ¬ EnglishQuestion
 theorem kourovka_14_103_russian : ¬ RussianQuestion
 ```
 
+`Kourovka14103.printed_example_fails` in [`Kourovka14103/Main.lean`](Kourovka14103/Main.lean)
+
+```lean
+theorem printed_example_fails :
+    (∀ p q, ¬ Hypotheses
+      (closure {PresentedGroup.of (rels := Printed.rels) .a, PresentedGroup.of .b})
+      (PresentedGroup.of .a) (PresentedGroup.of .b) p q) ∧
+    (closure (kernelUnion (PresentedGroup.of (rels := Printed.rels) .a)) ⊓
+      zpowers (PresentedGroup.of (rels := Printed.rels) .a) = ⊥) ∧
+    (∀ p q, ¬ Hypotheses
+      (closure {PresentedGroup.of (rels := Printed.rels') .a, PresentedGroup.of .b})
+      (PresentedGroup.of .a) (PresentedGroup.of .b) p q) ∧
+    (closure (kernelUnion (PresentedGroup.of (rels := Printed.rels') .a)) ⊓
+      zpowers (PresentedGroup.of (rels := Printed.rels') .a) = ⊥)
+```
+
 ## Definitions used in the statement
 
 From [`Kourovka14103/Defs.lean`](Kourovka14103/Defs.lean), line 58:
@@ -60,12 +76,34 @@ structure Hypotheses (H : Subgroup G) (a b : G) (p q : ℕ) : Prop where
       ∃ K C : Subgroup G, IsFrobenius (closure {a, g⁻¹ * b * g}) K C ∧ Nat.card C = p * q
 ```
 
+From [`Kourovka14103/Printed.lean`](Kourovka14103/Printed.lean), line 29:
+
+```lean
+/-- The relators of the presentation exactly as printed. -/
+def rels : Set (FreeGroup Gen) :=
+  let x := FreeGroup.of Gen.x
+  let y := FreeGroup.of Gen.y
+  let a := FreeGroup.of Gen.a
+  let b := FreeGroup.of Gen.b
+  {x ^ 7, y ^ 7, cm (cm x y) y, cm (cm x y) x, a ^ 3, b ^ 2, cm a b,
+    a⁻¹ * x * a * (x ^ 2)⁻¹, a⁻¹ * y * a * (y ^ 2)⁻¹,
+    b⁻¹ * x * b * (x⁻¹)⁻¹, b⁻¹ * y * b * (y⁻¹)⁻¹}
+```
+
 From [`Kourovka14103/Defs.lean`](Kourovka14103/Defs.lean), line 54:
 
 ```lean
 /-- The union of the kernels of all Frobenius subgroups of `G` with complement `⟨a⟩`. -/
 def kernelUnion (a : G) : Set G :=
   {x | ∃ F K : Subgroup G, IsFrobenius F K (zpowers a) ∧ x ∈ K}
+```
+
+From [`Kourovka14103/Printed.lean`](Kourovka14103/Printed.lean), line 39:
+
+```lean
+/-- The relators together with `z = [x, y]`. -/
+def rels' : Set (FreeGroup Gen) :=
+  insert ((FreeGroup.of Gen.z)⁻¹ * cm (FreeGroup.of Gen.x) (FreeGroup.of Gen.y)) rels
 ```
 
 From [`Kourovka14103/Defs.lean`](Kourovka14103/Defs.lean), line 31:
@@ -82,6 +120,20 @@ structure IsFrobenius (F K C : Subgroup G) : Prop where
   malnormal : ∀ g ∈ F, g ∉ C → ∀ x ∈ C, g * x * g⁻¹ ∈ C → x = 1
   mem_kernel : ∀ x, x ∈ K ↔ x ∈ F ∧ (x = 1 ∨ ∀ g ∈ F, g * x * g⁻¹ ∉ C)
   sup_eq : K ⊔ C = F
+```
+
+From [`Kourovka14103/Printed.lean`](Kourovka14103/Printed.lean), line 26:
+
+```lean
+/-- Generators `x, y, z, a, b`. -/
+inductive Gen | x | y | z | a | b
+```
+
+From [`Kourovka14103/Printed.lean`](Kourovka14103/Printed.lean), line 23:
+
+```lean
+/-- `[g, h] = g⁻¹ h⁻¹ g h`. -/
+def cm {G : Type*} [Group G] (g h : G) : G := g⁻¹ * h⁻¹ * g * h
 ```
 
 Any other names in these texts are from Mathlib or are defined in the same folder.

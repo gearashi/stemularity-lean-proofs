@@ -34,6 +34,14 @@ From [`WeakPachTardos.lean`](WeakPachTardos.lean), line 1121:
 def IsAcyclicPattern {s t : ℕ} (P : Matrix (Fin s) (Fin t) Bool) : Prop := (patternGraph P).IsAcyclic
 ```
 
+From [`WeakPachTardos.lean`](WeakPachTardos.lean), line 1125:
+
+```lean
+/-- `Ex n P`: the largest number of ones in an `n × n` 0-1 matrix that does not contain `P` -/
+noncomputable def Ex {s t : ℕ} (n : ℕ) (P : Matrix (Fin s) (Fin t) Bool) : ℕ :=
+  (univ.filter fun A : Matrix (Fin n) (Fin n) Bool => ¬ Contains A P).sup weight
+```
+
 From [`WeakPachTardos.lean`](WeakPachTardos.lean), line 1112:
 
 ```lean
@@ -45,6 +53,24 @@ def patternGraph {s t : ℕ} (P : Matrix (Fin s) (Fin t) Bool) : SimpleGraph (Fi
     | _, _ => False
   symm := ⟨by rintro (i | j) (i' | j') h <;> exact h⟩
   loopless := ⟨by rintro (i | j) h <;> exact h⟩
+```
+
+From [`WeakPachTardos.lean`](WeakPachTardos.lean), line 1103:
+
+```lean
+/-- `A` contains the pattern `P`: some rows `f 1 < f 2 < ...` and columns `g 1 < g 2 < ...` of `A`
+have a one wherever `P` has a one. -/
+def Contains {m n s t : ℕ} (A : Matrix (Fin m) (Fin n) Bool) (P : Matrix (Fin s) (Fin t) Bool) : Prop :=
+  ∃ (f : Fin s → Fin m) (g : Fin t → Fin n), StrictMono f ∧ StrictMono g ∧
+    ∀ i j, P i j = true → A (f i) (g j) = true
+```
+
+From [`WeakPachTardos.lean`](WeakPachTardos.lean), line 1108:
+
+```lean
+/-- the number of ones of a 0-1 matrix -/
+def weight {m n : ℕ} (A : Matrix (Fin m) (Fin n) Bool) : ℕ :=
+  (univ.filter fun p : Fin m × Fin n => A p.1 p.2 = true).card
 ```
 
 Any other names in these texts are from Mathlib or are defined in the same folder.

@@ -8,7 +8,7 @@
 
 **Earlier and related work.** H. Adams, A. Adetowubo, H. Barriga-Acosta, Z. Feng and J. Sterling, Mediterr. J. Math. 22 (2025).
 
-## Main theorem
+## Main theorems
 
 `leeRips_seven` in [`LeeRips074.lean`](LeeRips074.lean)
 
@@ -16,6 +16,14 @@
 theorem leeRips_seven :
     Nonempty (ContinuousMap.HomotopyEquiv
       (realization (cliqueComplex (leeGraph 7 2))).space (Circle × Circle))
+```
+
+`leeRips_homotopyEquiv_torus` in [`LeeRips074.lean`](LeeRips074.lean)
+
+```lean
+theorem leeRips_homotopyEquiv_torus (n : ℕ) [NeZero n] (hn : 7 ≤ n) :
+    Nonempty (ContinuousMap.HomotopyEquiv
+      (realization (cliqueComplex (leeGraph n 2))).space (Circle × Circle))
 ```
 
 ## Definitions used in the statement
