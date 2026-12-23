@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata of one problem folder of this repository, for the Palomar registry.
+version: "v0.4"
+
+project:
+  name: "The weak Pach–Tardos conjecture for acyclic 0-1 matrix patterns"
+  description: >-
+    A 0-1 matrix A contains a smaller 0-1 matrix P, the pattern, if some rows and columns of A,
+    taken in their order, have a one wherever P has a one. Ex(n, P) is the largest number of ones in
+    an n × n 0-1 matrix that does not contain P. The pattern is acyclic if the bipartite graph with
+    the rows and columns of P as vertices and the ones of P as edges has no cycle.
+
+
+    Pach and Tardos (2006) conjectured Ex(n, P) ≤ n (log n)^O(1) for every acyclic pattern. Pettie
+    and Tardos (2025) disproved this and proposed the weak form Ex(n, P) ≤ n^(1 + o(1)). Gishboliner
+    and Li (preprint, 2026) proved the weak form, with the sharper bound n · 2^(O(√(log n))).
+
+
+    This is a complete Lean 4 / Mathlib proof of both bounds of Gishboliner and Li, for every
+    acyclic pattern and with no other hypothesis. PachTardos.weak_pach_tardos is the weak
+    conjecture. PachTardos.ex_le_mul_two_rpow_sqrt_logb says that for every acyclic P there is a
+    constant C with Ex(n, P) ≤ n · 2^(C √(log₂ n)) for all n ≥ 1. The second bound is not the
+    original conjecture of Pach and Tardos, which is false.
+
+
+    The proof keeps the cuts and regular sets of Gishboliner and Li. Their entropy argument along a
+    random walk is replaced by a count. The number n is at most d^ℓ with d = 2^ℓ, and the columns,
+    like the rows, are arranged in a tree of depth ℓ in which every node has d children. Up to few
+    exceptions, the neighbours of every vertex are covered by disjoint regular sets, and each
+    regular set has cuts at k levels. Every edge gets, at each level, the cut used there as its
+    colour. A vertex is good after one more round if, inside its colour, it has a good neighbour in
+    every part of the cut. An entropy inequality for sets of words shows that only a small share of
+    the edges becomes bad in each round when k is a large multiple of ℓ. If the matrix has many
+    ones, some vertex is still good after a number of rounds that depends only on the size of the
+    pattern, and an acyclic pattern is then embedded greedily, leaf by leaf.
+  authors: ["gearashi"]
+  license: "MIT"
+  responsible_maintainers: ["gearashi"]
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05D99", "05C35", "05B20"]
+
+sources:
+  - title: "Extremal numbers of acyclic matrices"
+    authors: ["Lior Gishboliner", "Xiangyu Li"]
+    id: "arXiv:2609.20726v3"
+    type: paper
+    location: "https://arxiv.org/abs/2609.20726v3"
+    relationship: formalizes
+    note: >-
+      Preprint, version 3 of 4 December 2026, not refereed as far as we know. Version 1 of 17
+      September 2026 had the title "Proof of the Pach-Tardos conjecture". Theorem 1.1 and
+      Corollary 1.2 are the two compared theorems. The Lean proof uses the cuts and regular sets
+      of Section 4 (Lemma 4.4). The entropy and random walk argument (Lemmas 3.2 and 3.3, Claim
+      4.6) is replaced by a more elementary count of bad edges and a greedy embedding.
+    author_endorsement: not-contacted
+  - title: "A refutation of the Pach-Tardos conjecture for 0-1 matrices"
+    authors: ["Seth Pettie", "Gábor Tardos"]
+    id: "doi:10.1007/s00493-025-00187-7"
+    type: paper
+    location: "Combinatorica 45 (2025), no. 59; arXiv:2407.02638"
+    relationship: background
+    note: >-
+      Disproves the original bound n (log n)^O(1) and states the weak form n^(1 + o(1))
+      (Conjecture 7 in arXiv version 1), which is the question answered here.
+    author_endorsement: not-contacted
+  - title: "Forbidden paths and cycles in ordered graphs and matrices"
+    authors: ["János Pach", "Gábor Tardos"]
+    id: "doi:10.1007/BF02773960"
+    type: paper
+    location: "Israel J. Math. 155 (2006), 359–380"
+    relationship: background
+    note: "Origin of the conjecture for acyclic patterns."
+    author_endorsement: not-contacted
+  - title: "On the Turán number of ordered forests"
+    authors: ["Dániel Korándi", "Gábor Tardos", "István Tomon", "Craig Weidert"]
+    id: "arXiv:1711.07723"
+    type: paper
+    location: "J. Combin. Theory Ser. A 165 (2019), 32–43"
+    relationship: background
+    note: "Earlier bound n^(1 + o(1)) for a large class of acyclic patterns."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete proofs of Theorem 1.1 and Corollary 1.2 of the preprint, stated for the extremal
+    function of 0-1 matrices. Not included: lower bounds for Ex(n, P), the refutation of the
+    original conjecture, and explicit values of the constant C. A search of the Palomar registry,
+    GitHub and the public collections of formalized papers on 23 December 2026 found no other Lean
+    proof of this result; more than that is not known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code (cloud session)"
+      tool_setup: >-
+        Checking and proving. The agent looked up the problem and its sources, checked the
+        published argument where there is one, wrote the proof used here and wrote all of the
+        Lean code, with Lean, Mathlib and their standard tactics.
+      cost:
+        wall_time: "One session on 23 December 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "Cloud container for the Lean builds; API-hosted model"
+      prompting_notes: >-
+        The maintainer's standing instructions were to find out first whether the question is
+        already answered, and then to prove the exact statement in Lean without sorry and
+        without added axioms.
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code (cloud session)"
+      tool_setup: >-
+        Preparing the public repository. The agent ported the file from Lean 4.33.1 to Lean and
+        Mathlib 4.37.1, wrote the Challenge and Solution files, this file and the documentation,
+        and ran the comparison with lake comparator. The mathematical content of the proof was
+        not changed.
+      cost:
+        wall_time: "Part of 23 December 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "Cloud container for the Lean builds; API-hosted model"
+  spend_usd: "subscription-based, not tracked"
+  notes: >-
+    The proof, the Lean code and the documentation were written by an AI agent. The maintainer chose
+    the task, set the rules and approved the publication, and did not contribute mathematical steps.
+
+fidelity:
+  divergences: >-
+    Theorem 1.1 of the preprint is stated for ordered bipartite graphs and for trees with r vertices
+    on each side; the Lean theorem is stated for 0-1 matrices and for every acyclic pattern of any
+    size s × t, including patterns with s = 0 or t = 0. The constant C may depend on the pattern, as
+    in the preprint, and the bound is given for n ≥ 1 with logarithms to base 2. The entries of the
+    matrices are Booleans. If no n × n matrix avoids P, the Lean value of Ex(n, P) is 0; this
+    happens only when P has no ones. The proof differs from the preprint as described in the note on
+    the first source.
+
+review:
+  status: "unchecked"
+  reviewers: ["none"]
+  notes: >-
+    No mathematician and no other person has independently reviewed the statement or the proof. The
+    same AI agent that wrote the files compared the Lean statement with the cited sources. The proof
+    is machine-checked: the project builds with Lean, uses only the axioms propext, Classical.choice
+    and Quot.sound, was replayed with leanchecker, and was compared with the Challenge file by lake
+    comparator, which also ran the con-ron and NanoDa kernels. The files
+    WeakPachTardos/DefinitionChecks.lean and WeakPachTardos/AcyclicityChecks.lean evaluate the
+    definitions on small patterns, among them a pattern that is acyclic and one that is not.
+
+alignment:
+  namespace: "PachTardos"
+  statements:
+    - source: "arXiv:2609.20726v3, Corollary 1.2; the weak form proposed by Pettie and Tardos"
+      lean: "PachTardos.weak_pach_tardos"
+      module: "WeakPachTardosSolution"
+      status: proved
+      note: "The o(1) in the exponent is an explicit function o with limit 0. Proved in WeakPachTardos.lean."
+    - source: "arXiv:2609.20726v3, Theorem 1.1"
+      lean: "PachTardos.ex_le_mul_two_rpow_sqrt_logb"
+      module: "WeakPachTardosSolution"
+      status: proved
+      note: "Proved in WeakPachTardos.lean under the name PachTardos.strong_pach_tardos."
+
+acknowledgements: >-
+  The authors of the cited papers, the Lean and Mathlib communities, and the Palomar registry for the
+  template of this file.

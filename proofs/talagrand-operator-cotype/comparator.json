@@ -1,0 +1,13 @@
+{
+  "challenge_module": "OperatorCotypeChallenge",
+  "solution_module": "OperatorCotypeSolution",
+  "theorem_names": [
+    "OperatorCotype.talagrand_operator_cotype",
+    "OperatorCotype.kwapien_decomposition"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

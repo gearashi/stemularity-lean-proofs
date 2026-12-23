@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Metadata of one problem folder of this repository, for the Palomar registry.
+version: "v0.4"
+
+project:
+  name: "Talagrand's operator cotype problem has a negative answer for every q ≥ 2"
+  description: >-
+    For a bounded operator U between real Banach spaces and q ≥ 2, the Gaussian cotype constant
+    C_q^g(U), the Rademacher cotype constant C_q^r(U) and the summing norm ‖U‖_{q,1} are the least
+    constants that bound (∑ ‖U x_i‖^q)^(1/q), for all finite sequences x_1, …, x_m, by the average
+    of ‖∑ g_i x_i‖ over independent standard Gaussians, by the average of ‖∑ ε_i x_i‖ over random
+    signs, and by the maximum of ‖∑ η_i x_i‖ over all signs. Talagrand asked whether there is a
+    universal constant L with C_q^r(U) ≤ L max(C_q^g(U), ‖U‖_{q,1}). Wu (preprint, 2026) answered no
+    for q = 2.
+
+
+    OperatorCotype.talagrand_operator_cotype is a complete Lean 4 / Mathlib proof that the answer is
+    no for every fixed real q ≥ 2. OperatorCotype.kwapien_decomposition is the consequence for a
+    question of Kwapień that Wu also drew: there is no universal constant K such that every finite
+    sequence in every Banach space splits as x = y + z with the Gaussian average of y and the sign
+    maximum of z both at most K times the average of ‖∑ ε_i x_i‖.
+
+
+    The example is Wu's, with another scale. X is ℝ^N, N = 2^k, with the norm max(‖v‖_∞, ‖W v‖_∞ /
+    τ) for the Walsh matrix W with entries ±1, and U is the identity from X to ℝ^N with the maximum
+    norm. Here τ = 4 N^(3/4). The unit vectors show C_q^r(U) ≥ N^(1/q) / 2, by an exponential moment
+    bound for the coordinates of W ε. Row sums and the orthogonality of W give ‖U‖_{q,1} ≤ τ^(1/q).
+    The Gaussian constant is bounded by an elementary argument: each vector x_i is assigned to a
+    coordinate where it is largest, the Gaussian sum in that coordinate is split into the part from
+    the assigned vectors and an independent rest, and the parts are cut off at a free level t. This
+    gives C_q^g(U) = o(N^(1/q)), so the ratio is unbounded.
+  authors: ["gearashi"]
+  license: "MIT"
+  responsible_maintainers: ["gearashi"]
+
+classification:
+  arxiv: [math.FA, math.PR]
+  msc2020: ["46B09", "46B20", "47B10", "60G15"]
+
+sources:
+  - title: "A Counterexample to Talagrand's Operator Cotype Problem"
+    authors: ["Xinglong Wu"]
+    id: "arXiv:2609.19731v1"
+    type: paper
+    location: "https://arxiv.org/abs/2609.19731v1"
+    relationship: adapts
+    note: >-
+      Preprint of 17 September 2026, not refereed as far as we know. Theorem 1.1 gives the
+      negative answer for q = 2, with a ratio of order at least √(log n) in dimension n, and
+      Corollary 1.2 the consequence for Kwapień's question. The Lean proof uses the same family of
+      spaces with a larger scale, covers every real q ≥ 2, and replaces the cited bound for the
+      Gaussian cotype constant of the maximum norm by an elementary estimate. It shows that the
+      ratio is unbounded, not the rate √(log n).
+    author_endorsement: not-contacted
+  - title: "Upper and Lower Bounds for Stochastic Processes: Decomposition Theorems"
+    authors: ["Michel Talagrand"]
+    id: "doi:10.1007/978-3-030-82595-9"
+    type: book
+    location: "2nd edition, Springer, 2021, Research Problem 19.1.2"
+    relationship: background
+    note: >-
+      Origin of the question. The book page was not available to us; the number and the wording of
+      the problem are taken from Wu's preprint.
+    author_endorsement: not-contacted
+  - title: "Constructions of majorizing measures, Bernoulli processes and cotype"
+    authors: ["Michel Talagrand"]
+    id: "doi:10.1007/BF01896658"
+    type: paper
+    location: "Geom. Funct. Anal. 4 (1994), 660–717; arXiv:math/9406216"
+    relationship: background
+    note: "Theorem 1.5 proves the inequality for q = 2 when the domain is a space C(K)."
+    author_endorsement: not-contacted
+  - title: "On the boundedness of Bernoulli processes"
+    authors: ["Witold Bednorz", "Rafał Latała"]
+    contributors:
+      - name: "Stanisław Kwapień"
+        role: "poser of Problem 1.3"
+    id: "doi:10.4007/annals.2014.180.3.8"
+    type: paper
+    location: "Ann. of Math. 180 (2014), 1167–1203; arXiv:1305.4292"
+    relationship: background
+    note: "Problem 1.3 is Kwapień's question on splitting a sequence in a Banach space."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete proofs of the negative answer to Talagrand's question for every fixed real q ≥ 2 and of
+    the negative answer to Kwapień's question for finite sequences. Not included: the rate √(log n)
+    of Wu's Theorem 1.1, and the positive result for C(K). A search of the Palomar registry, GitHub
+    and the public collections of formalized papers on 23 December 2026 found no other Lean proof of
+    this result; more than that is not known. We do not claim that the case q > 2 is new.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code (cloud session)"
+      tool_setup: >-
+        Checking and proving. The agent looked up the problem and its sources, checked the
+        published argument where there is one, wrote the proof used here and wrote all of the
+        Lean code, with Lean, Mathlib and their standard tactics, and tested the example
+        numerically with Python.
+      cost:
+        wall_time: "One session on 23 December 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "Cloud container for the Lean builds; API-hosted model"
+      prompting_notes: >-
+        The maintainer's standing instructions were to find out first whether the question is
+        already answered, and then to prove the exact statement in Lean without sorry and
+        without added axioms.
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code (cloud session)"
+      tool_setup: >-
+        Preparing the public repository. The agent ported the file from Lean 4.33.1 to Lean and
+        Mathlib 4.37.1, wrote the Challenge and Solution files, this file and the documentation,
+        and ran the comparison with lake comparator. The mathematical content of the proof was
+        not changed.
+      cost:
+        wall_time: "Part of 23 December 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "Cloud container for the Lean builds; API-hosted model"
+  spend_usd: "subscription-based, not tracked"
+  notes: >-
+    The proof, the Lean code and the documentation were written by an AI agent. The maintainer chose
+    the task, set the rules and approved the publication, and did not contribute mathematical steps.
+
+fidelity:
+  divergences: >-
+    The three constants are infima in [0, ∞] of the admissible nonnegative reals, so they are ∞ when
+    no constant is admissible. The Banach spaces X and Y range over the types in Lean's lowest
+    universe; since the theorems deny a universal bound, this makes them stronger, not weaker. The
+    constant L is a nonnegative real and may depend on q; it is shown not to exist for any q ≥ 2.
+    Kwapień's question is posed for infinite sums in the source; the Lean theorem denies a universal
+    constant already for finite sequences, which are a special case. The proof differs from the
+    preprint as described in the note on the first source.
+
+review:
+  status: "unchecked"
+  reviewers: ["none"]
+  notes: >-
+    No mathematician and no other person has independently reviewed the statement or the proof. The
+    same AI agent that wrote the files compared the Lean statement with the cited sources. The proof
+    is machine-checked: the project builds with Lean, uses only the axioms propext, Classical.choice
+    and Quot.sound, was replayed with leanchecker, and was compared with the Challenge file by lake
+    comparator, which also ran the con-ron and NanoDa kernels.
+
+alignment:
+  namespace: "OperatorCotype"
+  statements:
+    - source: "Talagrand 2021, Research Problem 19.1.2; arXiv:2609.19731v1, Theorem 1.1 (case q = 2)"
+      lean: "OperatorCotype.talagrand_operator_cotype"
+      module: "OperatorCotypeSolution"
+      status: adapted
+      note: "All real q ≥ 2 and no rate, where the preprint has q = 2 and the rate √(log n)."
+    - source: "Bednorz and Latała 2014, Problem 1.3; arXiv:2609.19731v1, Corollary 1.2"
+      lean: "OperatorCotype.kwapien_decomposition"
+      module: "OperatorCotypeSolution"
+      status: adapted
+      note: "Finite sequences and no rate."
+
+acknowledgements: >-
+  The authors of the cited papers, the Lean and Mathlib communities, and the Palomar registry for the
+  template of this file.

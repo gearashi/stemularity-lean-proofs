@@ -10,7 +10,7 @@ that replaces the cited bound for the Gaussian cotype constant of `ℓ_∞^n`; t
 be unbounded, without Wu's rate `√(log n)`.
 
 Main results: `talagrand_operator_cotype`, `exists_counterexample`, `kwapien_decomposition`.
-Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+First written for Lean 4.33.1, now for the Lean and Mathlib versions of this repository.
 -/
 module
 
@@ -19,6 +19,8 @@ public import Mathlib
 @[expose] public section
 open MeasureTheory ProbabilityTheory Finset
 open scoped NNReal ENNReal BigOperators
+
+universe u
 
 namespace OperatorCotype
 
@@ -283,7 +285,7 @@ section core
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {m : ℕ}
 
 /-- The random vector `∑ g i • x i`. -/
-def vec {X : Type*} [AddCommMonoid X] [Module ℝ X] (x : Fin m → X) (g : Fin m → ℝ) : X :=
+def vec {X : Type u} [AddCommMonoid X] [Module ℝ X] (x : Fin m → X) (g : Fin m → ℝ) : X :=
   ∑ i, g i • x i
 
 omit [Fintype ι] [Nonempty ι] in
@@ -324,7 +326,7 @@ lemma integrable_norm_vec {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   rw [norm_smul, Real.norm_eq_abs]
 
 /-- The average `E ‖∑ g i • x i‖`. -/
-noncomputable def gaussAvg {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] (x : Fin m → X) : ℝ :=
+noncomputable def gaussAvg {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X] (x : Fin m → X) : ℝ :=
   ∫ g, ‖vec x g‖ ∂(stdGauss m)
 
 lemma gaussAvg_nonneg {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] (x : Fin m → X) :

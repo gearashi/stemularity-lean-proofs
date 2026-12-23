@@ -17,7 +17,7 @@ Lemma 4.4. Their entropy argument along a random walk on the tree (Lemmas 3.2, 3
 replaced by a count of "bad" edges over `s + t + 2` rounds, followed by a greedy embedding, so the proof
 needs no probability theory and treats all acyclic patterns at once.
 
-Built with Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+First written for Lean 4.33.1, now for the Lean and Mathlib versions of this repository.
 -/
 
 /-! ## Part 1: the counting lemma on words -/

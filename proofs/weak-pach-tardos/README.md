@@ -84,3 +84,11 @@ lake exe cache get
 lake build WeakPachTardos
 python3 scripts/check.py WeakPachTardos
 ```
+
+## Statement file and comparison
+
+[`WeakPachTardosChallenge.lean`](WeakPachTardosChallenge.lean) contains only the definitions and the statements, with `sorry` in place of the proofs. [`WeakPachTardosSolution.lean`](WeakPachTardosSolution.lean) gives the proved theorems under the same names. Sources, scope and AI use are described in [`formalization.yaml`](formalization.yaml). On Linux with bubblewrap, this command compares the two files and checks the proofs again:
+
+```
+lake comparator --config proofs/weak-pach-tardos/comparator.json
+```

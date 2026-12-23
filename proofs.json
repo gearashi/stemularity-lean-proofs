@@ -167,6 +167,8 @@
   "theorems": [
    "Kourovka14103.kourovka_14_103_english",
    "Kourovka14103.kourovka_14_103_russian",
+   "Kourovka14103.english_fails",
+   "Kourovka14103.russian_fails",
    "Kourovka14103.printed_example_fails"
   ]
  },
@@ -596,7 +598,8 @@
    "OperatorCotype"
   ],
   "theorems": [
-   "OperatorCotype.talagrand_operator_cotype"
+   "OperatorCotype.talagrand_operator_cotype",
+   "OperatorCotype.kwapien_decomposition"
   ]
  },
  {

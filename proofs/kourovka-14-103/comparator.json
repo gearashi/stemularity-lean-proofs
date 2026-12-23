@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Kourovka14103Challenge",
+  "solution_module": "Kourovka14103Solution",
+  "theorem_names": [
+    "Kourovka14103.english_fails",
+    "Kourovka14103.russian_fails",
+    "Kourovka14103.kourovka_14_103_english",
+    "Kourovka14103.kourovka_14_103_russian"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

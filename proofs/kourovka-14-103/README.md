@@ -22,6 +22,23 @@ theorem kourovka_14_103_english : ¬ EnglishQuestion
 theorem kourovka_14_103_russian : ¬ RussianQuestion
 ```
 
+`Kourovka14103.english_fails` in [`Kourovka14103/Main.lean`](Kourovka14103/Main.lean)
+
+```lean
+theorem english_fails {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (hp2 : p ≠ 2) :
+    ∃ (G : Type) (_ : Group G) (_ : Finite G) (H : Subgroup G) (a b : G),
+      Hypotheses H a b p q ∧ closure (kernelUnion a) ⊓ zpowers a = zpowers a ∧
+        closure (kernelUnion a) ⊓ zpowers a ≠ ⊥
+```
+
+`Kourovka14103.russian_fails` in [`Kourovka14103/Main.lean`](Kourovka14103/Main.lean)
+
+```lean
+theorem russian_fails {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
+    ∃ (G : Type) (_ : Group G) (_ : Finite G) (H : Subgroup G) (a b : G),
+      Hypotheses H a b p q ∧ ¬ ∃ S : Subgroup G, (S : Set G) = kernelUnion a
+```
+
 `Kourovka14103.printed_example_fails` in [`Kourovka14103/Main.lean`](Kourovka14103/Main.lean)
 
 ```lean
@@ -76,6 +93,14 @@ structure Hypotheses (H : Subgroup G) (a b : G) (p q : ℕ) : Prop where
       ∃ K C : Subgroup G, IsFrobenius (closure {a, g⁻¹ * b * g}) K C ∧ Nat.card C = p * q
 ```
 
+From [`Kourovka14103/Defs.lean`](Kourovka14103/Defs.lean), line 54:
+
+```lean
+/-- The union of the kernels of all Frobenius subgroups of `G` with complement `⟨a⟩`. -/
+def kernelUnion (a : G) : Set G :=
+  {x | ∃ F K : Subgroup G, IsFrobenius F K (zpowers a) ∧ x ∈ K}
+```
+
 From [`Kourovka14103/Printed.lean`](Kourovka14103/Printed.lean), line 29:
 
 ```lean
@@ -88,14 +113,6 @@ def rels : Set (FreeGroup Gen) :=
   {x ^ 7, y ^ 7, cm (cm x y) y, cm (cm x y) x, a ^ 3, b ^ 2, cm a b,
     a⁻¹ * x * a * (x ^ 2)⁻¹, a⁻¹ * y * a * (y ^ 2)⁻¹,
     b⁻¹ * x * b * (x⁻¹)⁻¹, b⁻¹ * y * b * (y⁻¹)⁻¹}
-```
-
-From [`Kourovka14103/Defs.lean`](Kourovka14103/Defs.lean), line 54:
-
-```lean
-/-- The union of the kernels of all Frobenius subgroups of `G` with complement `⟨a⟩`. -/
-def kernelUnion (a : G) : Set G :=
-  {x | ∃ F K : Subgroup G, IsFrobenius F K (zpowers a) ∧ x ∈ K}
 ```
 
 From [`Kourovka14103/Printed.lean`](Kourovka14103/Printed.lean), line 39:
@@ -146,4 +163,12 @@ From the top folder of the repository:
 lake exe cache get
 lake build Kourovka14103
 python3 scripts/check.py Kourovka14103
+```
+
+## Statement file and comparison
+
+[`Kourovka14103Challenge.lean`](Kourovka14103Challenge.lean) contains only the definitions and the statements, with `sorry` in place of the proofs. [`Kourovka14103Solution.lean`](Kourovka14103Solution.lean) gives the proved theorems under the same names. Sources, scope and AI use are described in [`formalization.yaml`](formalization.yaml). On Linux with bubblewrap, this command compares the two files and checks the proofs again:
+
+```
+lake comparator --config proofs/kourovka-14-103/comparator.json
 ```

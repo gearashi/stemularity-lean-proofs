@@ -29,3 +29,11 @@ lake exe cache get
 lake build Kourovka2197
 python3 scripts/check.py Kourovka2197
 ```
+
+## Statement file and comparison
+
+[`Kourovka2197Challenge.lean`](Kourovka2197Challenge.lean) contains only the definitions and the statements, with `sorry` in place of the proofs. [`Kourovka2197Solution.lean`](Kourovka2197Solution.lean) gives the proved theorems under the same names. Sources, scope and AI use are described in [`formalization.yaml`](formalization.yaml). On Linux with bubblewrap, this command compares the two files and checks the proofs again:
+
+```
+lake comparator --config proofs/kourovka-21-97/comparator.json
+```

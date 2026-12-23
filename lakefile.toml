@@ -535,3 +535,45 @@ globs = ["Sun37.*"]
 name = "Cyl17"
 srcDir = "proofs/cylinder-fi2-partial"
 globs = ["Cyl17"]
+
+# Statement files and comparison targets for the Palomar registry (see README.md).
+
+[[lean_lib]]
+name = "WeakPachTardosChallenge"
+srcDir = "proofs/weak-pach-tardos"
+roots = ["WeakPachTardosChallenge"]
+
+[[lean_lib]]
+name = "WeakPachTardosSolution"
+srcDir = "proofs/weak-pach-tardos"
+roots = ["WeakPachTardosSolution"]
+
+[[lean_lib]]
+name = "OperatorCotypeChallenge"
+srcDir = "proofs/talagrand-operator-cotype"
+roots = ["OperatorCotypeChallenge"]
+
+[[lean_lib]]
+name = "OperatorCotypeSolution"
+srcDir = "proofs/talagrand-operator-cotype"
+roots = ["OperatorCotypeSolution"]
+
+[[lean_lib]]
+name = "Kourovka2197Challenge"
+srcDir = "proofs/kourovka-21-97"
+roots = ["Kourovka2197Challenge"]
+
+[[lean_lib]]
+name = "Kourovka2197Solution"
+srcDir = "proofs/kourovka-21-97"
+roots = ["Kourovka2197Solution"]
+
+[[lean_lib]]
+name = "Kourovka14103Challenge"
+srcDir = "proofs/kourovka-14-103"
+roots = ["Kourovka14103Challenge"]
+
+[[lean_lib]]
+name = "Kourovka14103Solution"
+srcDir = "proofs/kourovka-14-103"
+roots = ["Kourovka14103Solution"]
