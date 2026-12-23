@@ -1,0 +1,497 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+open Finset
+
+namespace Kourovka1046
+
+/-- Index set of the matrices: `Fin (m+2)`, so matrices have size `n = m + 2 ≥ 2`. -/
+abbrev Idx (m : ℕ) := Fin (m + 2)
+
+/-- Pairs of indices other than `(0,0)`. -/
+abbrev Ctc (m : ℕ) := {p : Idx m × Idx m // p ≠ (0, 0)}
+
+/-- Labels of a `k`-basis of the ring: the unit, and triples `(v, l, v')`. -/
+abbrev Wd (m : ℕ) := Option (Idx m × List (Ctc m) × Idx m)
+
+/-- The diagonal pair `(c,c)` with `c ≠ 0`. -/
+def dg {m : ℕ} (c : {c : Idx m // c ≠ 0}) : Ctc m :=
+  ⟨(c.1, c.1), fun h => c.2 (congrArg Prod.fst h)⟩
+
+variable (k : Type*) [Field k] (m : ℕ)
+
+/-- The free vector space on the labels. -/
+abbrev Mo := Wd m →₀ k
+
+variable {k m}
+
+/-- Basis vector `(v, l, v')`. -/
+noncomputable def sg (v : Idx m) (l : List (Ctc m)) (v' : Idx m) : Mo k m :=
+  Finsupp.single (some (v, l, v')) 1
+
+/-- The vector which represents `∑ j, x i j * (j, l, v')`. -/
+noncomputable def mrg (i : Idx m) : List (Ctc m) → Idx m → Mo k m
+  | [], v' => if i = v' then -Finsupp.single none 1 else 0
+  | c :: l, v' => if i = c.1.1 then -sg c.1.2 l v' else 0
+
+/-- Left multiplication by the generator `x i j` on basis labels. -/
+noncomputable def opB (i j : Idx m) : Wd m → Mo k m
+  | none => sg i [] j
+  | some (v, l, v') =>
+      if h : (j, v) ≠ (0, 0) then sg i (⟨(j, v), h⟩ :: l) v'
+      else mrg i l v' - ∑ c : {c : Idx m // c ≠ 0}, sg i (dg c :: l) v'
+
+/-- Left multiplication by the generator `x i j` as an operator. -/
+noncomputable def op (i j : Idx m) : Mo k m →ₗ[k] Mo k m :=
+  Finsupp.linearCombination k (opB i j)
+
+@[simp] theorem op_single (i j : Idx m) (b : Wd m) :
+    op (k := k) i j (Finsupp.single b 1) = opB i j b := by
+  simp [op]
+
+theorem op_sg (i j v : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    op (k := k) i j (sg v l v') = opB i j (some (v, l, v')) := by
+  simp [op, sg]
+
+theorem opB_of_ne {i j v : Idx m} {l : List (Ctc m)} {v' : Idx m} (h : (j, v) ≠ (0, 0)) :
+    opB (k := k) i j (some (v, l, v')) = sg i (⟨(j, v), h⟩ :: l) v' := by
+  simp only [opB]; rw [dite_eq_left h]
+
+theorem opB_zero (i : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    opB (k := k) i 0 (some (0, l, v')) =
+      mrg i l v' - ∑ c : {c : Idx m // c ≠ 0}, sg i (dg c :: l) v' := by
+  simp only [opB]; rw [dite_eq_right (by simp)]
+
+theorem sum_op_sg (i : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    ∑ j, op (k := k) i j (sg j l v') = mrg i l v' := by
+  rw [Fintype.sum_eq_add_sum_subtype_ne _ (0 : Idx m), op_sg, opB_zero]
+  have : ∀ c : {c : Idx m // c ≠ 0},
+      op (k := k) i c.1 (sg c.1 l v') = sg i (dg c :: l) v' := by
+    intro c
+    rw [op_sg, opB_of_ne (fun h => c.2 (congrArg Prod.fst h))]
+    rfl
+  rw [Finset.sum_congr rfl (fun c _ => this c)]
+  abel
+
+/-- The operators satisfy `X * X = -1`. -/
+theorem op_rel (i l' : Idx m) :
+    ∑ j, op (k := k) i j ∘ₗ op j l' = if i = l' then -1 else 0 := by
+  apply Finsupp.lhom_ext'
+  intro b
+  apply LinearMap.ext_ring
+  have hR : ∀ y : Mo k m, ((if i = l' then -1 else 0 : Mo k m →ₗ[k] Mo k m)) y =
+      if i = l' then -y else 0 := by
+    intro y; split_ifs <;> simp
+  simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, LinearMap.sum_apply,
+    hR, op_single]
+  rcases b with _ | ⟨v, l, v'⟩
+  · simp only [opB]
+    exact sum_op_sg i [] l'
+  · by_cases h : (l', v) ≠ (0, 0)
+    · simp only [opB_of_ne h]
+      rw [sum_op_sg]
+      simp [mrg, sg]
+    · obtain ⟨rfl, rfl⟩ : l' = 0 ∧ v = 0 := by simpa using h
+      simp only [opB_zero, map_sub, map_sum, Finset.sum_sub_distrib]
+      rw [Finset.sum_comm]
+      simp only [sum_op_sg]
+      have h1 : ∑ j, op (k := k) i j (mrg j l v') = -sg i l v' := by
+        rcases l with _ | ⟨c, l⟩
+        · simp only [mrg]
+          rw [Finset.sum_eq_single v']
+          · simp [opB]
+          · intro b _ hb; simp [hb]
+          · simp
+        · simp only [mrg]
+          rw [Finset.sum_eq_single c.1.1]
+          · simp only [ite_true, map_neg]
+            rw [op_sg, opB_of_ne c.2]
+          · intro b _ hb; simp [hb]
+          · simp
+      rw [h1]
+      by_cases hi : i = 0
+      · subst hi
+        have : ∀ c : {c : Idx m // c ≠ 0}, mrg (k := k) 0 (dg c :: l) v' = 0 := by
+          intro c; simp [mrg, dg, Ne.symm c.2]
+        simp [this, sg]
+      · have : ∑ c : {c : Idx m // c ≠ 0}, mrg (k := k) i (dg c :: l) v' = -sg i l v' := by
+          rw [Finset.sum_eq_single ⟨i, hi⟩]
+          · simp [mrg, dg]
+          · intro c _ hc
+            have : i ≠ c.1 := fun h => hc (Subtype.ext h.symm)
+            simp [mrg, dg, this]
+          · simp
+        simp [this, hi]
+
+/-! ### The ring -/
+
+variable (k m)
+
+/-- The defining relations: the generic matrix `X = (x i j)` satisfies `X * X = -1`. -/
+inductive Rel : FreeAlgebra k (Idx m × Idx m) → FreeAlgebra k (Idx m × Idx m) → Prop
+  | sq (i l : Idx m) : Rel (∑ j, FreeAlgebra.ι k (i, j) * FreeAlgebra.ι k (j, l))
+      (if i = l then -1 else 0)
+
+/-- The `k`-algebra generated by the entries of an `(m+2) × (m+2)` matrix `X` subject only to
+`X * X = -1`. -/
+def Rg := RingQuot (Rel k m)
+
+noncomputable instance : Ring (Rg k m) := inferInstanceAs (Ring (RingQuot (Rel k m)))
+
+noncomputable instance : Algebra k (Rg k m) := inferInstanceAs (Algebra k (RingQuot (Rel k m)))
+
+/-- The quotient map from the free algebra. -/
+noncomputable def qmk : FreeAlgebra k (Idx m × Idx m) →ₐ[k] Rg k m :=
+  RingQuot.mkAlgHom k (Rel k m)
+
+theorem qmk_surjective : Function.Surjective (qmk k m) :=
+  RingQuot.mkAlgHom_surjective k (Rel k m)
+
+variable {k m}
+
+/-- The generators. -/
+noncomputable def x (i j : Idx m) : Rg k m := qmk k m (FreeAlgebra.ι k (i, j))
+
+theorem x_rel (i l : Idx m) : ∑ j, x (k := k) i j * x j l = if i = l then -1 else 0 := by
+  have : qmk k m _ = qmk k m _ := RingQuot.mkAlgHom_rel k (Rel.sq (k := k) i l)
+  rw [map_sum] at this
+  simp only [map_mul] at this
+  refine this.trans ?_
+  split_ifs <;> simp
+
+/-- The action of the ring on the free vector space. -/
+noncomputable def act : Rg k m →ₐ[k] Module.End k (Mo k m) :=
+  RingQuot.liftAlgHom k ⟨FreeAlgebra.lift k (fun p => op p.1 p.2), by
+    rintro _ _ ⟨i, l⟩
+    rw [map_sum]
+    simp only [map_mul, FreeAlgebra.lift_ι_apply]
+    refine (op_rel i l).trans ?_
+    split_ifs <;> simp⟩
+
+theorem act_qmk (a : FreeAlgebra k (Idx m × Idx m)) :
+    act (qmk k m a) = FreeAlgebra.lift k (fun p => op p.1 p.2) a :=
+  RingQuot.liftAlgHom_mkAlgHom_apply _ _ _ _
+
+theorem act_x (i j : Idx m) : act (k := k) (x i j) = op i j := by
+  simp [act_qmk, x]
+
+/-- The basis element `(v, l, v')` of the ring:
+`x v a₁ * x b₁ a₂ * ... * x bₙ v'` for `l = [(a₁,b₁), ..., (aₙ,bₙ)]`. -/
+noncomputable def br (v : Idx m) : List (Ctc m) → Idx m → Rg k m
+  | [], v' => x v v'
+  | c :: l, v' => x v c.1.1 * br c.1.2 l v'
+
+/-- All basis elements of the ring. -/
+noncomputable def bb : Wd m → Rg k m
+  | none => 1
+  | some (v, l, v') => br v l v'
+
+/-- The linear map from the free vector space to the ring. -/
+noncomputable def real : Mo k m →ₗ[k] Rg k m := Finsupp.linearCombination k bb
+
+@[simp] theorem real_single (b : Wd m) : real (k := k) (Finsupp.single b 1) = bb b := by
+  simp [real]
+
+@[simp] theorem real_sg (v : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    real (k := k) (sg v l v') = br v l v' := by
+  simp [sg, bb]
+
+theorem act_br (l : List (Ctc m)) : ∀ v v' : Idx m,
+    act (k := k) (br v l v') (Finsupp.single none 1) = sg v l v' := by
+  induction l with
+  | nil => intro v v'; simp [br, act_x, opB]
+  | cons c l ih =>
+    intro v v'
+    simp only [br, map_mul, mul_apply_eq_comp, ih, act_x]
+    rw [op_sg, opB_of_ne c.2]
+
+/-- `∑ j, x i j * (j, l, v')` in the ring. -/
+theorem sum_x_br (i : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    ∑ j, x (k := k) i j * br j l v' = real (mrg i l v') := by
+  rcases l with _ | ⟨c, l⟩
+  · simp only [br, x_rel, mrg]
+    split_ifs <;> simp [bb]
+  · simp only [br, ← mul_assoc, ← Finset.sum_mul, x_rel, mrg]
+    split_ifs
+    · rw [map_neg, real_sg, neg_one_mul]
+    · simp
+
+theorem x_mul_br_of_ne {i j v : Idx m} {l : List (Ctc m)} {v' : Idx m} (h : (j, v) ≠ (0, 0)) :
+    x (k := k) i j * br v l v' = br i (⟨(j, v), h⟩ :: l) v' := rfl
+
+theorem x_mul_real (i j : Idx m) (y : Mo k m) : x i j * real y = real (op i j y) := by
+  have : (LinearMap.mulLeft k (x (k := k) i j)) ∘ₗ real = real ∘ₗ op i j := by
+    apply Finsupp.lhom_ext'
+    intro b
+    apply LinearMap.ext_ring
+    simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lsingle_apply, real_single,
+      op_single, LinearMap.mulLeft_apply]
+    rcases b with _ | ⟨v, l, v'⟩
+    · simp [bb, opB, br]
+    · by_cases h : (j, v) ≠ (0, 0)
+      · rw [opB_of_ne h, real_sg]; rfl
+      · obtain ⟨rfl, rfl⟩ : j = 0 ∧ v = 0 := by simpa using h
+        rw [opB_zero, map_sub, map_sum, ← sum_x_br, Fintype.sum_eq_add_sum_subtype_ne _ (0 : Idx m)]
+        simp only [real_sg]
+        have : ∀ c : {c : Idx m // c ≠ 0},
+          br (k := k) i (dg c :: l) v' = x i c.1 * br c.1 l v' := fun c => rfl
+        simp only [this, bb]
+        abel
+  exact congrArg (fun f => f y) this
+
+theorem mul_real (r : Rg k m) (y : Mo k m) : r * real y = real (act r y) := by
+  obtain ⟨r, rfl⟩ := qmk_surjective k m r
+  induction r using FreeAlgebra.induction generalizing y with
+  | grade0 c => simp [Algebra.algebraMap_eq_smul_one]
+  | grade1 p =>
+    have := x_mul_real p.1 p.2 y
+    rw [← act_x] at this
+    exact this
+  | mul a b ha hb => rw [map_mul, mul_assoc, hb, ha, map_mul]; rfl
+  | add a b ha hb => rw [map_add, add_mul, ha, hb, map_add, LinearMap.add_apply, map_add]
+
+/-- The coordinates of a ring element. -/
+noncomputable def crd : Rg k m →ₗ[k] Mo k m :=
+  (LinearMap.applyₗ (Finsupp.single none 1)) ∘ₗ act.toLinearMap
+
+theorem crd_apply (r : Rg k m) : crd r = act r (Finsupp.single none 1) := rfl
+
+@[simp] theorem real_crd (r : Rg k m) : real (crd r) = r := by
+  rw [crd_apply, ← mul_real]; simp [bb]
+
+theorem crd_br (v : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    crd (k := k) (br v l v') = Finsupp.single (some (v, l, v')) 1 := act_br l v v'
+
+theorem crd_bb (b : Wd m) : crd (k := k) (bb b) = Finsupp.single b 1 := by
+  rcases b with _ | ⟨v, l, v'⟩
+  · simp [bb, crd_apply]
+  · exact crd_br v l v'
+
+theorem crd_injective : Function.Injective (crd (k := k) (m := m)) :=
+  Function.LeftInverse.injective real_crd
+
+/-- The coefficient of `r` at the basis element `(v, l, v')`. -/
+noncomputable def cf (v : Idx m) (l : List (Ctc m)) (v' : Idx m) : Rg k m →ₗ[k] k :=
+  (Finsupp.lapply (some (v, l, v'))) ∘ₗ crd
+
+theorem cf_apply (v : Idx m) (l : List (Ctc m)) (v' : Idx m) (r : Rg k m) :
+    cf v l v' r = crd r (some (v, l, v')) := rfl
+
+theorem cf_br (v : Idx m) (l : List (Ctc m)) (v' : Idx m) (w : Idx m) (q : List (Ctc m))
+    (w' : Idx m) :
+    cf (k := k) v l v' (br w q w') = if w = v ∧ q = l ∧ w' = v' then 1 else 0 := by
+  rw [cf_apply, crd_br, Finsupp.single_apply]
+  simp [eq_comm]
+
+@[simp] theorem cf_one (v : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    cf (k := k) v l v' 1 = 0 := by
+  rw [cf_apply, show (1 : Rg k m) = bb none from rfl, crd_bb, Finsupp.single_apply]
+  simp
+
+/-! ### The filtration by word length -/
+
+/-- Length of a basis label. -/
+def len : Wd m → ℕ
+  | none => 0
+  | some (_, l, _) => l.length + 1
+
+/-- Elements which are combinations of basis elements of length at most `n`. -/
+noncomputable def Fl (n : ℕ) : Submodule k (Rg k m) :=
+  (Finsupp.supported k k {b : Wd m | len b ≤ n}).comap crd
+
+theorem mem_Fl {n : ℕ} {r : Rg k m} : r ∈ Fl n ↔ ∀ b, crd r b ≠ 0 → len b ≤ n := by
+  simp only [Fl, Submodule.mem_comap, Finsupp.mem_supported, Set.subset_def, Finset.mem_coe,
+    Finsupp.mem_support_iff, Set.mem_ofPred_eq]
+
+theorem Fl_mono {a b : ℕ} (h : a ≤ b) {r : Rg k m} (hr : r ∈ Fl a) : r ∈ Fl b :=
+  mem_Fl.2 fun c hc => (mem_Fl.1 hr c hc).trans h
+
+theorem bb_mem (b : Wd m) : bb (k := k) b ∈ Fl (len b) := by
+  rw [mem_Fl]; intro c hc
+  rw [crd_bb, Finsupp.single_apply] at hc
+  split_ifs at hc with h
+  · rw [h]
+  · exact absurd rfl hc
+
+theorem br_mem (v : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    br (k := k) v l v' ∈ Fl (l.length + 1) := bb_mem (some (v, l, v'))
+
+theorem one_mem' (n : ℕ) : (1 : Rg k m) ∈ Fl n := Fl_mono (Nat.zero_le n) (bb_mem none)
+
+theorem Fl_induct {n : ℕ} {P : Rg k m → Prop} (h0 : P 0) (hadd : ∀ a b, P a → P b → P (a + b))
+    (hsmul : ∀ (c : k) a, P a → P (c • a)) (hb : ∀ b, len b ≤ n → P (bb b)) {r : Rg k m}
+    (hr : r ∈ Fl n) : P r := by
+  rw [← real_crd r]
+  have : real (crd r) = ∑ b ∈ (crd r).support, crd r b • bb b := by
+    simp [real, Finsupp.linearCombination_apply, Finsupp.sum]
+  rw [this]
+  refine Finset.sum_induction _ P hadd h0 fun b hbs => hsmul _ _ (hb b ?_)
+  exact mem_Fl.1 hr b (Finsupp.mem_support_iff.1 hbs)
+
+theorem mrg_mem (i : Idx m) (l : List (Ctc m)) (v' : Idx m) :
+    real (k := k) (mrg i l v') ∈ Fl l.length := by
+  rcases l with _ | ⟨c, l⟩
+  · simp only [mrg]; split_ifs
+    · simpa [bb] using one_mem' 0
+    · simp
+  · simp only [mrg]; split_ifs
+    · simpa using br_mem c.1.2 l v'
+    · simp
+
+theorem x_mul_mem (i j : Idx m) {n : ℕ} {r : Rg k m} (hr : r ∈ Fl n) :
+    x i j * r ∈ Fl (n + 1) := by
+  refine Fl_induct (P := fun r => x i j * r ∈ Fl (n + 1)) (by simp) ?_ ?_ ?_ hr
+  · intro a b ha hb; rw [mul_add]; exact Submodule.add_mem _ ha hb
+  · intro c a ha; rw [mul_smul_comm]; exact Submodule.smul_mem _ c ha
+  · rintro (_ | ⟨v, l, v'⟩) hb
+    · simpa [bb, br] using Fl_mono (by simp) (br_mem (k := k) i [] j)
+    · simp only [len] at hb
+      simp only [bb]
+      by_cases h : (j, v) ≠ (0, 0)
+      · rw [x_mul_br_of_ne h]
+        exact Fl_mono (by simpa using hb) (br_mem _ _ _)
+      · obtain ⟨rfl, rfl⟩ : j = 0 ∧ v = 0 := by simpa using h
+        have h2 := x_mul_real (k := k) i 0 (sg 0 l v')
+        rw [real_sg, op_sg, opB_zero, map_sub, map_sum] at h2
+        rw [h2]
+        refine Submodule.sub_mem _ (Fl_mono (by omega) (mrg_mem _ _ _))
+          (Submodule.sum_mem _ fun c _ => ?_)
+        rw [real_sg]
+        exact Fl_mono (by simpa using hb) (br_mem _ _ _)
+
+theorem br_mul_mem (l : List (Ctc m)) : ∀ (v v' : Idx m) {n : ℕ} {r : Rg k m}, r ∈ Fl n →
+    br v l v' * r ∈ Fl (l.length + 1 + n) := by
+  induction l with
+  | nil => intro v v' n r hr; exact Fl_mono (by simp only [List.length_nil]; omega) (x_mul_mem v v' hr)
+  | cons c l ih =>
+    intro v v' n r hr
+    simp only [br, mul_assoc]
+    exact Fl_mono (by simp only [List.length_cons]; omega) (x_mul_mem _ _ (ih _ _ hr))
+
+theorem mul_mem' {a b : ℕ} {r s : Rg k m} (hr : r ∈ Fl a) (hs : s ∈ Fl b) :
+    r * s ∈ Fl (a + b) := by
+  refine Fl_induct (P := fun r => r * s ∈ Fl (a + b)) (by simp) ?_ ?_ ?_ hr
+  · intro a b ha hb; rw [add_mul]; exact Submodule.add_mem _ ha hb
+  · intro c a ha; rw [smul_mul_assoc]; exact Submodule.smul_mem _ c ha
+  · rintro (_ | ⟨v, l, v'⟩) hb
+    · simpa [bb] using Fl_mono (by omega) hs
+    · simp only [len] at hb
+      exact Fl_mono (by omega) (br_mul_mem l v v' hs)
+
+/-- Words are concatenated through any pair other than `(0,0)`. -/
+theorem br_append (p : List (Ctc m)) : ∀ (v : Idx m) (c : Ctc m) (q : List (Ctc m)) (v' : Idx m),
+    br (k := k) v (p ++ c :: q) v' = br v p c.1.1 * br c.1.2 q v' := by
+  induction p with
+  | nil => intro v c q v'; rfl
+  | cons d p ih => intro v c q v'; simp only [List.cons_append, br, ih, mul_assoc]
+
+theorem sum_br_br_mem (p : List (Ctc m)) : ∀ (v : Idx m) (q : List (Ctc m)) (v' : Idx m),
+    ∑ j, br (k := k) v p j * br j q v' ∈ Fl (p.length + q.length) := by
+  induction p with
+  | nil =>
+    intro v q v'
+    simp only [br, sum_x_br]
+    exact Fl_mono (by simp) (mrg_mem v q v')
+  | cons d p ih =>
+    intro v q v'
+    simp only [br, mul_assoc, ← Finset.mul_sum]
+    exact Fl_mono (by simp only [List.length_cons]; omega) (x_mul_mem _ _ (ih _ _ _))
+
+theorem br_mul_br_zero (v : Idx m) (p q : List (Ctc m)) (v' : Idx m) :
+    br (k := k) v p 0 * br 0 q v' = ∑ j, br v p j * br j q v' -
+      ∑ c : {c : Idx m // c ≠ 0}, br v (p ++ dg c :: q) v' := by
+  rw [Fintype.sum_eq_add_sum_subtype_ne _ (0 : Idx m)]
+  have : ∀ c : {c : Idx m // c ≠ 0},
+    br (k := k) v (p ++ dg c :: q) v' = br v p c.1 * br c.1 q v' := fun c => br_append _ _ _ _ _
+  simp only [this]
+  abel
+
+theorem cf_eq_zero {n : ℕ} {r : Rg k m} (hr : r ∈ Fl n) {v v' : Idx m} {l : List (Ctc m)}
+    (h : n < l.length + 1) : cf v l v' r = 0 := by
+  by_contra hne
+  have := mem_Fl.1 hr _ hne
+  simp only [len] at this
+  omega
+
+/-- The leading coefficients of a product. -/
+theorem cf_mul {r s : Rg k m} {p q : List (Ctc m)} (hr : r ∈ Fl (p.length + 1))
+    (hs : s ∈ Fl (q.length + 1)) (v : Idx m) (c : Ctc m) (v' : Idx m) :
+    cf v (p ++ c :: q) v' (r * s) = cf v p c.1.1 r * cf c.1.2 q v' s -
+      if c.1.1 = c.1.2 then cf v p 0 r * cf 0 q v' s else 0 := by
+  refine Fl_induct (P := fun r => cf v (p ++ c :: q) v' (r * s) =
+    cf v p c.1.1 r * cf c.1.2 q v' s -
+      if c.1.1 = c.1.2 then cf v p 0 r * cf 0 q v' s else 0) (by simp) ?_ ?_ ?_ hr
+  · intro a b ha hb; simp only [add_mul, map_add, ha, hb]; split_ifs <;> ring
+  · intro t a ha; simp only [smul_mul_assoc, map_smul, ha, smul_eq_mul]; split_ifs <;> ring
+  intro b hb
+  refine Fl_induct (P := fun s => cf v (p ++ c :: q) v' (bb b * s) =
+    cf v p c.1.1 (bb b) * cf c.1.2 q v' s -
+      if c.1.1 = c.1.2 then cf v p 0 (bb b) * cf 0 q v' s else 0) (by simp) ?_ ?_ ?_ hs
+  · intro a b ha hb; simp only [mul_add, map_add, ha, hb]; split_ifs <;> ring
+  · intro t a ha; simp only [mul_smul_comm, map_smul, ha, smul_eq_mul]; split_ifs <;> ring
+  intro d hd
+  rcases b with _ | ⟨v1, p1, a1⟩
+  · simp only [bb, one_mul, cf_one, zero_mul, ite_self, sub_zero]
+    exact cf_eq_zero (Fl_mono hd (bb_mem d)) (by simp only [List.length_append, List.length_cons]; omega)
+  rcases d with _ | ⟨b1, q1, v2⟩
+  · simp only [bb, mul_one, cf_one, mul_zero, ite_self, sub_zero]
+    exact cf_eq_zero (br_mem v1 p1 a1) (by simp [len] at hb ⊢; omega)
+  simp only [len, bb] at hb hd ⊢
+  have key : ∀ e : Ctc m, (p1 ++ e :: q1 = p ++ c :: q ↔ p1 = p ∧ e = c ∧ q1 = q) := by
+    intro e
+    constructor
+    · intro h
+      have hl := congrArg List.length h
+      simp only [List.length_append, List.length_cons] at hl
+      obtain ⟨h1, h2⟩ := List.append_inj h (by omega)
+      simp only [List.cons.injEq] at h2
+      exact ⟨h1, h2.1, h2.2⟩
+    · rintro ⟨rfl, rfl, rfl⟩; rfl
+  by_cases h : (a1, b1) ≠ (0, 0)
+  · rw [show br (k := k) v1 p1 a1 * br b1 q1 v2 = br v1 (p1 ++ ⟨(a1, b1), h⟩ :: q1) v2 from
+      (br_append p1 v1 ⟨(a1, b1), h⟩ q1 v2).symm]
+    simp only [cf_br, key]
+    obtain ⟨⟨c1, c2⟩, hc⟩ := c
+    have h0 : ¬ (a1 = 0 ∧ b1 = 0) := by simpa using h
+    simp only [Subtype.mk.injEq, Prod.mk.injEq]
+    have e2 : (if v1 = v ∧ p1 = p ∧ a1 = 0 then (1 : k) else 0) *
+        (if b1 = 0 ∧ q1 = q ∧ v2 = v' then 1 else 0) = 0 := by
+      split_ifs with h1 h2 <;> simp
+      exact h0 ⟨h1.2.2, h2.1⟩
+    rw [e2, ite_self, sub_zero]
+    split_ifs <;> simp <;> tauto
+  · obtain ⟨rfl, rfl⟩ : a1 = 0 ∧ b1 = 0 := by simpa using h
+    rw [br_mul_br_zero, map_sub, cf_eq_zero (sum_br_br_mem p1 v1 q1 v2)
+      (by simp only [List.length_append, List.length_cons]; omega), zero_sub, map_sum]
+    simp only [cf_br, key]
+    obtain ⟨⟨c1, c2⟩, hc⟩ := c
+    have h0 : ¬ (c1 = 0 ∧ c2 = 0) := by simpa using hc
+    have e2 : (if v1 = v ∧ p1 = p ∧ 0 = c1 then (1 : k) else 0) *
+        (if 0 = c2 ∧ q1 = q ∧ v2 = v' then 1 else 0) = 0 := by
+      split_ifs with h1 h2 <;> simp
+      exact h0 ⟨h1.2.2.symm, h2.1.symm⟩
+    simp only
+    rw [e2, zero_sub]
+    congr 1
+    by_cases hcc : c1 = c2
+    · subst hcc
+      have hc1 : c1 ≠ 0 := fun h => h0 ⟨h, h⟩
+      rw [Finset.sum_eq_single ⟨c1, hc1⟩]
+      · simp only [dg, true_and, and_true, ite_true]
+        split_ifs <;> simp <;> tauto
+      · intro d _ hd
+        have : d.1 ≠ c1 := fun h => hd (Subtype.ext h)
+        simp [dg, this]
+      · simp
+    · simp only [hcc, ite_false]
+      refine Finset.sum_eq_zero fun d _ => ?_
+      have : ¬ (dg d = (⟨(c1, c2), hc⟩ : Ctc m)) := by
+        intro h
+        simp only [dg, Subtype.mk.injEq, Prod.mk.injEq] at h
+        exact hcc (h.1.symm.trans h.2)
+      simp [this]
+
+end Kourovka1046

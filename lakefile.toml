@@ -1,0 +1,537 @@
+name = "stemularity_lean_proofs"
+version = "0.1.0"
+defaultTargets = [
+  "Kourovka1732",
+  "RotaBaxter20125",
+  "Kourovka1850",
+  "PowerGraph2124",
+  "Kourovka1485",
+  "Kourovka1994",
+  "Kourovka322",
+  "Kourovka1013",
+  "Kourovka1046",
+  "Kourovka119",
+  "Kourovka11116",
+  "Kourovka1580",
+  "Kourovka1635",
+  "Kourovka1848",
+  "Kourovka1859",
+  "Kourovka1860",
+  "Kourovka1892",
+  "Kourovka2027",
+  "Kourovka2030",
+  "Kourovka2090",
+  "Kourovka20122",
+  "Kourovka2188",
+  "Kourovka14103",
+  "Kourovka941a",
+  "K2199",
+  "Kourovka1920",
+  "Derangement875",
+  "Kourovka2118",
+  "Kourovka2197",
+  "CosetUnion",
+  "Kourovka1733",
+  "Kourovka1472",
+  "Kourovka943",
+  "BrauerBound",
+  "P12749",
+  "PortonReloids",
+  "OuterInner",
+  "ScottishBook151",
+  "Arnold1997",
+  "OperatorCotype",
+  "WeakPachTardos",
+  "PebodyFourDeck",
+  "RyserFourTwo",
+  "BiluLinial",
+  "SubGaussianConvexOrder",
+  "Fel083",
+  "BitwiseOrGreedy",
+  "Ternary080",
+  "STS15",
+  "MiddleBitOBDD",
+  "Conn6",
+  "Z127",
+  "Circulant1229",
+  "Circulant457",
+  "Circulant1009",
+  "Circulant1217",
+  "Circulant239",
+  "Circulant241",
+  "SymmetricRankLogConcave",
+  "Toeplitz20",
+  "HamEight",
+  "P3606",
+  "Quintic055",
+  "Quintic056",
+  "AnticommutingF3",
+  "SparsestIdempotent",
+  "DirichletPoincare",
+  "Sphere7",
+  "PrimeMagic11426",
+  "Circulant101",
+  "ThreePointQuadrature",
+  "Threshold63",
+  "Lyndon066",
+  "GridLeaves",
+  "NonagonTreeDilation",
+  "DiscreteMarkov069",
+  "Z100",
+  "Knight073",
+  "LeeRips074",
+  "FiveDist",
+  "NoAdjacentConsecutive",
+  "Ternary14",
+  "Ternary095",
+  "LaplacianSnn",
+  "Sun35",
+  "Sun093",
+  "Sun37",
+  "Cyl17",
+]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Kourovka1732"
+srcDir = "proofs/kourovka-17-32"
+globs = ["Kourovka1732"]
+
+[[lean_lib]]
+name = "RotaBaxter20125"
+srcDir = "proofs/kourovka-20-125"
+globs = ["RotaBaxter20125.*"]
+
+[[lean_lib]]
+name = "Kourovka1850"
+srcDir = "proofs/kourovka-18-50"
+globs = ["Kourovka1850"]
+
+[[lean_lib]]
+name = "PowerGraph2124"
+srcDir = "proofs/kourovka-21-24"
+globs = ["PowerGraph2124.*"]
+
+[[lean_lib]]
+name = "Kourovka1485"
+srcDir = "proofs/kourovka-14-85"
+globs = ["Kourovka1485.*"]
+
+[[lean_lib]]
+name = "Kourovka1994"
+srcDir = "proofs/kourovka-19-94"
+globs = ["Kourovka1994.*"]
+
+[[lean_lib]]
+name = "Kourovka322"
+srcDir = "proofs/kourovka-3-22"
+globs = ["Kourovka322.*"]
+
+[[lean_lib]]
+name = "Kourovka1013"
+srcDir = "proofs/kourovka-10-13"
+globs = ["Kourovka1013"]
+
+[[lean_lib]]
+name = "Kourovka1046"
+srcDir = "proofs/kourovka-10-46"
+globs = ["Kourovka1046.+"]
+
+[[lean_lib]]
+name = "Kourovka119"
+srcDir = "proofs/kourovka-11-9"
+globs = ["Kourovka119"]
+
+[[lean_lib]]
+name = "Kourovka11116"
+srcDir = "proofs/kourovka-11-116"
+globs = ["Kourovka11116"]
+
+[[lean_lib]]
+name = "Kourovka1580"
+srcDir = "proofs/kourovka-15-80"
+globs = ["Kourovka1580"]
+
+[[lean_lib]]
+name = "Kourovka1635"
+srcDir = "proofs/kourovka-16-35"
+globs = ["Kourovka1635"]
+
+[[lean_lib]]
+name = "Kourovka1848"
+srcDir = "proofs/kourovka-18-48"
+globs = ["Kourovka1848"]
+
+[[lean_lib]]
+name = "Kourovka1859"
+srcDir = "proofs/kourovka-18-59"
+globs = ["Kourovka1859"]
+
+[[lean_lib]]
+name = "Kourovka1860"
+srcDir = "proofs/kourovka-18-60"
+globs = ["Kourovka1860.+"]
+
+[[lean_lib]]
+name = "Kourovka1892"
+srcDir = "proofs/kourovka-18-92"
+globs = ["Kourovka1892"]
+
+[[lean_lib]]
+name = "Kourovka2027"
+srcDir = "proofs/kourovka-20-27"
+globs = ["Kourovka2027"]
+
+[[lean_lib]]
+name = "Kourovka2030"
+srcDir = "proofs/kourovka-20-30"
+globs = ["Kourovka2030"]
+
+[[lean_lib]]
+name = "Kourovka2090"
+srcDir = "proofs/kourovka-20-90"
+globs = ["Kourovka2090"]
+
+[[lean_lib]]
+name = "Kourovka20122"
+srcDir = "proofs/kourovka-20-122"
+globs = ["Kourovka20122"]
+
+[[lean_lib]]
+name = "Kourovka2188"
+srcDir = "proofs/kourovka-21-88"
+globs = ["Kourovka2188"]
+
+[[lean_lib]]
+name = "Kourovka14103"
+srcDir = "proofs/kourovka-14-103"
+globs = ["Kourovka14103.*"]
+
+[[lean_lib]]
+name = "Kourovka941a"
+srcDir = "proofs/kourovka-9-41a"
+globs = ["Kourovka941a"]
+
+[[lean_lib]]
+name = "K2199"
+srcDir = "proofs/kourovka-21-99"
+globs = ["K2199.*"]
+
+[[lean_lib]]
+name = "Kourovka1920"
+srcDir = "proofs/kourovka-19-20"
+globs = ["K1920.+", "Kourovka1920"]
+
+[[lean_lib]]
+name = "Derangement875"
+srcDir = "proofs/kourovka-8-75"
+globs = ["Derangement875.*"]
+
+[[lean_lib]]
+name = "Kourovka2118"
+srcDir = "proofs/kourovka-21-18"
+globs = ["Kourovka2118"]
+
+[[lean_lib]]
+name = "Kourovka2197"
+srcDir = "proofs/kourovka-21-97"
+globs = ["Kourovka2197.*"]
+
+[[lean_lib]]
+name = "CosetUnion"
+srcDir = "proofs/kourovka-21-115"
+globs = ["CosetUnion"]
+
+[[lean_lib]]
+name = "Kourovka1733"
+srcDir = "proofs/kourovka-17-33"
+globs = ["Kourovka1733"]
+
+[[lean_lib]]
+name = "Kourovka1472"
+srcDir = "proofs/kourovka-14-72"
+globs = ["Kourovka1472"]
+
+[[lean_lib]]
+name = "Kourovka943"
+srcDir = "proofs/kourovka-9-43a"
+globs = ["Kourovka943"]
+
+[[lean_lib]]
+name = "BrauerBound"
+srcDir = "proofs/kourovka-21-92"
+globs = ["BrauerBound.+"]
+
+[[lean_lib]]
+name = "P12749"
+srcDir = "proofs/oeis-a058128"
+globs = ["P12749"]
+
+[[lean_lib]]
+name = "PortonReloids"
+srcDir = "proofs/porton-reloids-idempotent"
+globs = ["PortonReloids"]
+
+[[lean_lib]]
+name = "OuterInner"
+srcDir = "proofs/porton-outer-inner-reloids"
+globs = ["OuterInner"]
+
+[[lean_lib]]
+name = "ScottishBook151"
+srcDir = "proofs/scottish-book-151"
+globs = ["ScottishBook151"]
+
+[[lean_lib]]
+name = "Arnold1997"
+srcDir = "proofs/arnold-1997-3"
+globs = ["Arnold1997"]
+
+[[lean_lib]]
+name = "OperatorCotype"
+srcDir = "proofs/talagrand-operator-cotype"
+globs = ["OperatorCotype"]
+
+[[lean_lib]]
+name = "WeakPachTardos"
+srcDir = "proofs/weak-pach-tardos"
+globs = ["WeakPachTardos.*"]
+
+[[lean_lib]]
+name = "PebodyFourDeck"
+srcDir = "proofs/pebody-four-deck"
+globs = ["PebodyFourDeck"]
+
+[[lean_lib]]
+name = "RyserFourTwo"
+srcDir = "proofs/ryser-four-partite"
+globs = ["RyserFourTwo"]
+
+[[lean_lib]]
+name = "BiluLinial"
+srcDir = "proofs/bilu-linial-signings"
+globs = ["BiluLinial"]
+
+[[lean_lib]]
+name = "SubGaussianConvexOrder"
+srcDir = "proofs/sub-gaussian-convex-order"
+globs = ["SubGaussianConvexOrder.*"]
+
+[[lean_lib]]
+name = "Fel083"
+srcDir = "proofs/fel-syzygies"
+globs = ["Fel083"]
+
+[[lean_lib]]
+name = "BitwiseOrGreedy"
+srcDir = "proofs/oeis-a057923"
+globs = ["BitwiseOrGreedy"]
+
+[[lean_lib]]
+name = "Ternary080"
+srcDir = "proofs/ternary-partition-polynomial"
+globs = ["Ternary080.+"]
+
+[[lean_lib]]
+name = "STS15"
+srcDir = "proofs/sts15-pasch-switch-graph"
+globs = ["STS15.+"]
+
+[[lean_lib]]
+name = "MiddleBitOBDD"
+srcDir = "proofs/obdd-middle-bit-6"
+globs = ["MiddleBitOBDD.+"]
+
+[[lean_lib]]
+name = "Conn6"
+srcDir = "proofs/decision-tree-connectivity-6"
+globs = ["Conn6.+"]
+
+[[lean_lib]]
+name = "Z127"
+srcDir = "proofs/difference-cover-z127"
+globs = ["Z127.*"]
+
+[[lean_lib]]
+name = "Circulant1229"
+srcDir = "proofs/independence-c1229-1-6"
+globs = ["Circulant1229"]
+
+[[lean_lib]]
+name = "Circulant457"
+srcDir = "proofs/independence-c457-1-3"
+globs = ["Circulant457"]
+
+[[lean_lib]]
+name = "Circulant1009"
+srcDir = "proofs/independence-c1009-1-4"
+globs = ["Circulant1009"]
+
+[[lean_lib]]
+name = "Circulant1217"
+srcDir = "proofs/independence-c1217-1-4"
+globs = ["Circulant1217"]
+
+[[lean_lib]]
+name = "Circulant239"
+srcDir = "proofs/domination-c239-1-7"
+globs = ["Circulant239"]
+
+[[lean_lib]]
+name = "Circulant241"
+srcDir = "proofs/domination-c241-1-8"
+globs = ["Circulant241"]
+
+[[lean_lib]]
+name = "SymmetricRankLogConcave"
+srcDir = "proofs/symmetric-binary-rank-counts"
+globs = ["SymmetricRankLogConcave"]
+
+[[lean_lib]]
+name = "Toeplitz20"
+srcDir = "proofs/toeplitz-determinant-20"
+globs = ["Toeplitz20.+"]
+
+[[lean_lib]]
+name = "HamEight"
+srcDir = "proofs/hamiltonian-graphs-8"
+globs = ["HamEight.*"]
+
+[[lean_lib]]
+name = "P3606"
+srcDir = "proofs/affine-orbit-z4-5"
+globs = ["P3606"]
+
+[[lean_lib]]
+name = "Quintic055"
+srcDir = "proofs/quintic-cycle-f65537"
+globs = ["Quintic055"]
+
+[[lean_lib]]
+name = "Quintic056"
+srcDir = "proofs/quintic-shifts-f101"
+globs = ["Quintic056.*"]
+
+[[lean_lib]]
+name = "AnticommutingF3"
+srcDir = "proofs/anticommuting-f3"
+globs = ["AnticommutingF3"]
+
+[[lean_lib]]
+name = "SparsestIdempotent"
+srcDir = "proofs/sparsest-idempotent-c31"
+globs = ["SparsestIdempotent"]
+
+[[lean_lib]]
+name = "DirichletPoincare"
+srcDir = "proofs/dirichlet-poincare-two-moments"
+globs = ["DirichletPoincare.*"]
+
+[[lean_lib]]
+name = "Sphere7"
+srcDir = "proofs/zero-sum-free-sphere-f7"
+globs = ["Sphere7.*"]
+
+[[lean_lib]]
+name = "PrimeMagic11426"
+srcDir = "proofs/magic-square-primes-11426"
+globs = ["PrimeMagic11426"]
+
+[[lean_lib]]
+name = "Circulant101"
+srcDir = "proofs/spanning-trees-circulant-101"
+globs = ["Circulant101.*"]
+
+[[lean_lib]]
+name = "ThreePointQuadrature"
+srcDir = "proofs/three-point-quadrature"
+globs = ["ThreePointQuadrature"]
+
+[[lean_lib]]
+name = "Threshold63"
+srcDir = "proofs/threshold-3-of-6-circuits"
+globs = ["Threshold63"]
+
+[[lean_lib]]
+name = "Lyndon066"
+srcDir = "proofs/lyndon-superstring-8"
+globs = ["Lyndon066"]
+
+[[lean_lib]]
+name = "GridLeaves"
+srcDir = "proofs/spanning-tree-leaves-grid"
+globs = ["GridLeaves.*"]
+
+[[lean_lib]]
+name = "NonagonTreeDilation"
+srcDir = "proofs/nonagon-tree-dilation"
+globs = ["NonagonTreeDilation"]
+
+[[lean_lib]]
+name = "DiscreteMarkov069"
+srcDir = "proofs/discrete-markov-degree-12"
+globs = ["DiscreteMarkov069"]
+
+[[lean_lib]]
+name = "Z100"
+srcDir = "proofs/difference-multiplicity-z100"
+globs = ["Z100.*"]
+
+[[lean_lib]]
+name = "Knight073"
+srcDir = "proofs/knight-domination-3xn"
+globs = ["Knight073"]
+
+[[lean_lib]]
+name = "LeeRips074"
+srcDir = "proofs/lee-rips-7x7-torus"
+globs = ["LeeRips074"]
+
+[[lean_lib]]
+name = "FiveDist"
+srcDir = "proofs/five-distance-grid-10"
+globs = ["FiveDist.+"]
+
+[[lean_lib]]
+name = "NoAdjacentConsecutive"
+srcDir = "proofs/no-adjacent-consecutive"
+globs = ["NoAdjacentConsecutive"]
+
+[[lean_lib]]
+name = "Ternary14"
+srcDir = "proofs/ternary-self-orthogonal-14"
+globs = ["Ternary14"]
+
+[[lean_lib]]
+name = "Ternary095"
+srcDir = "proofs/ternary-subset-sums-unimodal"
+globs = ["Ternary095.*"]
+
+[[lean_lib]]
+name = "LaplacianSnn"
+srcDir = "proofs/laplacian-snn-partial"
+globs = ["LaplacianSnn.+"]
+
+[[lean_lib]]
+name = "Sun35"
+srcDir = "proofs/sun-3-5-partial"
+globs = ["Sun35.*"]
+
+[[lean_lib]]
+name = "Sun093"
+srcDir = "proofs/sun-3-6-partial"
+globs = ["Sun093"]
+
+[[lean_lib]]
+name = "Sun37"
+srcDir = "proofs/sun-3-7-partial"
+globs = ["Sun37.*"]
+
+[[lean_lib]]
+name = "Cyl17"
+srcDir = "proofs/cylinder-fi2-partial"
+globs = ["Cyl17"]

@@ -1,0 +1,1372 @@
+[
+ {
+  "folder": "proofs/kourovka-3-22",
+  "library": "Kourovka322",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka322",
+   "Kourovka322.Corson",
+   "Kourovka322.Forms"
+  ],
+  "theorems": [
+   "Kourovka322.kourovka_3_22"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-8-75",
+  "library": "Derangement875",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Derangement875",
+   "Derangement875.Basic",
+   "Derangement875.Check",
+   "Derangement875.Data",
+   "Derangement875.Facts",
+   "Derangement875.Group",
+   "Derangement875.Kernel1",
+   "Derangement875.Kernel2",
+   "Derangement875.Kernel3",
+   "Derangement875.Kernel4",
+   "Derangement875.Main",
+   "Derangement875.Search"
+  ],
+  "theorems": [
+   "Derangement875.kourovka_8_75_negative"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-9-41a",
+  "library": "Kourovka941a",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka941a"
+  ],
+  "theorems": [
+   "Kourovka941a.kourovka_9_41_a"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-9-43a",
+  "library": "Kourovka943",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka943"
+  ],
+  "theorems": [
+   "Kourovka943.kourovka_9_43_a"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-10-13",
+  "library": "Kourovka1013",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1013"
+  ],
+  "theorems": [
+   "Kourovka1013.kourovka_10_13"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-10-46",
+  "library": "Kourovka1046",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1046.Commutative",
+   "Kourovka1046.Key",
+   "Kourovka1046.Main",
+   "Kourovka1046.Norm",
+   "Kourovka1046.Red",
+   "Kourovka1046.Ring"
+  ],
+  "theorems": [
+   "Kourovka1046.problem_10_46_false"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-11-9",
+  "library": "Kourovka119",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka119"
+  ],
+  "theorems": [
+   "Kourovka119.kourovka_11_9"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-11-116",
+  "library": "Kourovka11116",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka11116"
+  ],
+  "theorems": [
+   "Kourovka11116.kourovka_11_116"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-14-72",
+  "library": "Kourovka1472",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1472"
+  ],
+  "theorems": [
+   "Kourovka1472.kourovka_14_72_scheme",
+   "Kourovka1472.kourovka_14_72_reduced"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-14-85",
+  "library": "Kourovka1485",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1485",
+   "Kourovka1485.Core",
+   "Kourovka1485.Derivations",
+   "Kourovka1485.DerivedSubgroup",
+   "Kourovka1485.Endomorphism",
+   "Kourovka1485.FreeGroupRow",
+   "Kourovka1485.GroupRing",
+   "Kourovka1485.Main"
+  ],
+  "theorems": [
+   "Kourovka1485.kourovka_14_85"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-14-103",
+  "library": "Kourovka14103",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka14103",
+   "Kourovka14103.Affine",
+   "Kourovka14103.Defs",
+   "Kourovka14103.General",
+   "Kourovka14103.Heisenberg",
+   "Kourovka14103.Main",
+   "Kourovka14103.Printed"
+  ],
+  "theorems": [
+   "Kourovka14103.kourovka_14_103_english",
+   "Kourovka14103.kourovka_14_103_russian"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-15-80",
+  "library": "Kourovka1580",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1580"
+  ],
+  "theorems": [
+   "Kourovka1580.kourovka_15_80"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-16-35",
+  "library": "Kourovka1635",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1635"
+  ],
+  "theorems": [
+   "Kourovka1635.kourovka_16_35",
+   "Kourovka1635.bludov"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-17-32",
+  "library": "Kourovka1732",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1732"
+  ],
+  "theorems": [
+   "Kourovka1732.not_question",
+   "Kourovka1732.holdsInRank_iff"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-17-33",
+  "library": "Kourovka1733",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1733"
+  ],
+  "theorems": [
+   "Kourovka1733.kourovka_17_33"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-18-48",
+  "library": "Kourovka1848",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1848"
+  ],
+  "theorems": [
+   "Kourovka1848.kourovka_18_48",
+   "Kourovka1848.kourovka_18_48_max"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-18-50",
+  "library": "Kourovka1850",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1850"
+  ],
+  "theorems": [
+   "P04.kourovka_18_50_finite"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-18-59",
+  "library": "Kourovka1859",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1859"
+  ],
+  "theorems": [
+   "Kourovka1859.kourovka_18_59"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-18-60",
+  "library": "Kourovka1860",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1860.Main"
+  ],
+  "theorems": [
+   "Kourovka1860.kourovka_18_60"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-18-92",
+  "library": "Kourovka1892",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1892"
+  ],
+  "theorems": [
+   "Kourovka1892.kourovka_18_92"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-19-20",
+  "library": "Kourovka1920",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "K1920.Bits",
+   "K1920.Check",
+   "K1920.Count",
+   "K1920.Endo",
+   "K1920.Entry",
+   "K1920.Frames",
+   "K1920.Inj",
+   "K1920.Maps",
+   "K1920.Part0",
+   "K1920.Part1",
+   "K1920.Part2",
+   "K1920.Part3",
+   "K1920.Part4",
+   "K1920.Part5",
+   "K1920.Part6",
+   "K1920.Part7",
+   "K1920.Rel",
+   "K1920.Search",
+   "K1920.Sound",
+   "K1920.Sub",
+   "K1920.Subgroups",
+   "K1920.Table",
+   "K1920.Theory",
+   "Kourovka1920"
+  ],
+  "theorems": [
+   "Kourovka1920.kourovka_19_20"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-19-94",
+  "library": "Kourovka1994",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka1994",
+   "Kourovka1994.Action",
+   "Kourovka1994.Defs",
+   "Kourovka1994.Instance",
+   "Kourovka1994.Laurent",
+   "Kourovka1994.Main",
+   "Kourovka1994.NonConj",
+   "Kourovka1994.RankOne",
+   "Kourovka1994.SamePair"
+  ],
+  "theorems": [
+   "Kourovka1994.kourovka_19_94"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-20-27",
+  "library": "Kourovka2027",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka2027"
+  ],
+  "theorems": [
+   "Kourovka2027.kourovka_20_27"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-20-30",
+  "library": "Kourovka2030",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka2030"
+  ],
+  "theorems": [
+   "Kourovka2030.kourovka_20_30",
+   "Kourovka2030.no_polynomial_bound"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-20-90",
+  "library": "Kourovka2090",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka2090"
+  ],
+  "theorems": [
+   "Kourovka2090.kourovka_20_90"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-20-122",
+  "library": "Kourovka20122",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka20122"
+  ],
+  "theorems": [
+   "Kourovka20122.kourovka_20_122_a",
+   "Kourovka20122.kourovka_20_122_b",
+   "Kourovka20122.kourovka_20_122_c"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-20-125",
+  "library": "RotaBaxter20125",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "RotaBaxter20125",
+   "RotaBaxter20125.Basic",
+   "RotaBaxter20125.FinitelyGenerated",
+   "RotaBaxter20125.PaperExample",
+   "RotaBaxter20125.Perfect"
+  ],
+  "theorems": [
+   "Kourovka20125.question_answered_yes",
+   "Kourovka20125.exists_two_generated",
+   "Kourovka20125.exists_perfect_centreless"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-21-18",
+  "library": "Kourovka2118",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka2118"
+  ],
+  "theorems": [
+   "Kourovka2118.kourovka_21_18"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-21-24",
+  "library": "PowerGraph2124",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "PowerGraph2124",
+   "PowerGraph2124.Sanity"
+  ],
+  "theorems": [
+   "Kourovka2124.kourovka_21_24"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-21-88",
+  "library": "Kourovka2188",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka2188"
+  ],
+  "theorems": [
+   "Kourovka2188.kourovka_21_88"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-21-92",
+  "library": "BrauerBound",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "BrauerBound.Brauer",
+   "BrauerBound.Checks",
+   "BrauerBound.Code",
+   "BrauerBound.Data",
+   "BrauerBound.Group",
+   "BrauerBound.Main",
+   "BrauerBound.Nodes0",
+   "BrauerBound.Nodes1",
+   "BrauerBound.Nodes2",
+   "BrauerBound.Nodes3",
+   "BrauerBound.Sound"
+  ],
+  "theorems": [
+   "BrauerBound.not_bounded"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-21-97",
+  "library": "Kourovka2197",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "Kourovka2197",
+   "Kourovka2197.Block",
+   "Kourovka2197.BlockAut",
+   "Kourovka2197.FieldPart",
+   "Kourovka2197.Frobenius",
+   "Kourovka2197.Main",
+   "Kourovka2197.Prod"
+  ],
+  "theorems": [
+   "Kourovka2197.kourovka_21_97"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-21-99",
+  "library": "K2199",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "K2199",
+   "K2199.Basic",
+   "K2199.Checks",
+   "K2199.Data",
+   "K2199.Main"
+  ],
+  "theorems": [
+   "K2199.kourovka_21_99"
+  ]
+ },
+ {
+  "folder": "proofs/kourovka-21-115",
+  "library": "CosetUnion",
+  "section": "Kourovka Notebook",
+  "partial": false,
+  "modules": [
+   "CosetUnion"
+  ],
+  "theorems": [
+   "CosetUnion.kourovka_21_115",
+   "CosetUnion.kourovka_21_115_sharp"
+  ]
+ },
+ {
+  "folder": "proofs/oeis-a058128",
+  "library": "P12749",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "P12749"
+  ],
+  "theorems": [
+   "P12749.rotondo_conjecture"
+  ]
+ },
+ {
+  "folder": "proofs/oeis-a057923",
+  "library": "BitwiseOrGreedy",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "BitwiseOrGreedy"
+  ],
+  "theorems": [
+   "BitwiseOrGreedy.two_step_growth"
+  ]
+ },
+ {
+  "folder": "proofs/porton-reloids-idempotent",
+  "library": "PortonReloids",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "PortonReloids"
+  ],
+  "theorems": [
+   "Porton.not_S_idempotent"
+  ]
+ },
+ {
+  "folder": "proofs/porton-outer-inner-reloids",
+  "library": "OuterInner",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "OuterInner"
+  ],
+  "theorems": [
+   "Porton.Funcoid.rldIn_eq_rldOut_iff_rect",
+   "Porton.Funcoid.rldIn_eq_rldOut_iff_complete_sup"
+  ]
+ },
+ {
+  "folder": "proofs/scottish-book-151",
+  "library": "ScottishBook151",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "ScottishBook151"
+  ],
+  "theorems": [
+   "Wavre.scottish_book_151"
+  ]
+ },
+ {
+  "folder": "proofs/arnold-1997-3",
+  "library": "Arnold1997",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "Arnold1997"
+  ],
+  "theorems": [
+   "Arnold1997_3.not_diskClaim"
+  ]
+ },
+ {
+  "folder": "proofs/talagrand-operator-cotype",
+  "library": "OperatorCotype",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "OperatorCotype"
+  ],
+  "theorems": [
+   "OperatorCotype.talagrand_operator_cotype"
+  ]
+ },
+ {
+  "folder": "proofs/weak-pach-tardos",
+  "library": "WeakPachTardos",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "WeakPachTardos",
+   "WeakPachTardos.AcyclicityChecks",
+   "WeakPachTardos.DefinitionChecks"
+  ],
+  "theorems": [
+   "PachTardos.weak_pach_tardos",
+   "PachTardos.strong_pach_tardos"
+  ]
+ },
+ {
+  "folder": "proofs/pebody-four-deck",
+  "library": "PebodyFourDeck",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "PebodyFourDeck"
+  ],
+  "theorems": [
+   "Pebody.pebody_conjecture"
+  ]
+ },
+ {
+  "folder": "proofs/ryser-four-partite",
+  "library": "RyserFourTwo",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "RyserFourTwo"
+  ],
+  "theorems": [
+   "RyserFourTwo.ryser_four_two"
+  ]
+ },
+ {
+  "folder": "proofs/bilu-linial-signings",
+  "library": "BiluLinial",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "BiluLinial"
+  ],
+  "theorems": [
+   "BiluLinial.not_conjecture",
+   "BiluLinial.counterexample"
+  ]
+ },
+ {
+  "folder": "proofs/sub-gaussian-convex-order",
+  "library": "SubGaussianConvexOrder",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "SubGaussianConvexOrder",
+   "SubGaussianConvexOrder.ConvexHinge",
+   "SubGaussianConvexOrder.Elementary",
+   "SubGaussianConvexOrder.GaussianTail",
+   "SubGaussianConvexOrder.Main",
+   "SubGaussianConvexOrder.TwoPoint"
+  ],
+  "theorems": [
+   "SubGaussianConvexOrder.sharp_constant"
+  ]
+ },
+ {
+  "folder": "proofs/fel-syzygies",
+  "library": "Fel083",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "Fel083"
+  ],
+  "theorems": [
+   "Fel083.fel_conjecture",
+   "Fel083.fel_formula"
+  ]
+ },
+ {
+  "folder": "proofs/ternary-partition-polynomial",
+  "library": "Ternary080",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "Ternary080.Main"
+  ],
+  "theorems": [
+   "Ternary080.theoremDB_P11100"
+  ]
+ },
+ {
+  "folder": "proofs/sts15-pasch-switch-graph",
+  "library": "STS15",
+  "section": "Conjectures and questions from papers, books and lists",
+  "partial": false,
+  "modules": [
+   "STS15.Basic",
+   "STS15.Checker",
+   "STS15.Data",
+   "STS15.Main",
+   "STS15.Search0",
+   "STS15.Search1",
+   "STS15.Search10",
+   "STS15.Search11",
+   "STS15.Search12",
+   "STS15.Search13",
+   "STS15.Search14",
+   "STS15.Search15",
+   "STS15.Search2",
+   "STS15.Search3",
+   "STS15.Search4",
+   "STS15.Search5",
+   "STS15.Search6",
+   "STS15.Search7",
+   "STS15.Search8",
+   "STS15.Search9",
+   "STS15.Switch0",
+   "STS15.Switch1",
+   "STS15.Switch2",
+   "STS15.Switch3",
+   "STS15.Switch4",
+   "STS15.Switch5",
+   "STS15.Switch6",
+   "STS15.Switch7",
+   "STS15.SwitchCheck",
+   "STS15.SwitchData",
+   "STS15.Systems"
+  ],
+  "theorems": [
+   "STS15.pasch_switch_graph_STS15"
+  ]
+ },
+ {
+  "folder": "proofs/obdd-middle-bit-6",
+  "library": "MiddleBitOBDD",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "MiddleBitOBDD.Basic",
+   "MiddleBitOBDD.Cert0",
+   "MiddleBitOBDD.Cert1",
+   "MiddleBitOBDD.Cert2",
+   "MiddleBitOBDD.Cert3",
+   "MiddleBitOBDD.Diagram",
+   "MiddleBitOBDD.Main",
+   "MiddleBitOBDD.Numeric",
+   "MiddleBitOBDD.Table"
+  ],
+  "theorems": [
+   "MiddleBitOBDD.minimum_reduced_obdd_middleBit"
+  ]
+ },
+ {
+  "folder": "proofs/decision-tree-connectivity-6",
+  "library": "Conn6",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Conn6.Answer",
+   "Conn6.Check0",
+   "Conn6.Check1",
+   "Conn6.Check2",
+   "Conn6.Check3",
+   "Conn6.Checker",
+   "Conn6.Data",
+   "Conn6.Main",
+   "Conn6.Statement"
+  ],
+  "theorems": [
+   "Conn6.minimum_leaves_connectivity_six"
+  ]
+ },
+ {
+  "folder": "proofs/difference-cover-z127",
+  "library": "Z127",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Z127",
+   "Z127.Assemble",
+   "Z127.C00",
+   "Z127.C01",
+   "Z127.C02",
+   "Z127.C03",
+   "Z127.C04",
+   "Z127.C05",
+   "Z127.C06",
+   "Z127.C07",
+   "Z127.C08",
+   "Z127.C09",
+   "Z127.C10",
+   "Z127.C11",
+   "Z127.C12",
+   "Z127.C13",
+   "Z127.C14",
+   "Z127.C15",
+   "Z127.C16",
+   "Z127.C17",
+   "Z127.C18",
+   "Z127.C19",
+   "Z127.C20",
+   "Z127.C21",
+   "Z127.C22",
+   "Z127.C23",
+   "Z127.C24",
+   "Z127.C25",
+   "Z127.C26",
+   "Z127.C27",
+   "Z127.C28",
+   "Z127.C29",
+   "Z127.C30",
+   "Z127.C31",
+   "Z127.C32",
+   "Z127.C33",
+   "Z127.C34",
+   "Z127.C35",
+   "Z127.C36",
+   "Z127.C37",
+   "Z127.C38",
+   "Z127.C39",
+   "Z127.C40",
+   "Z127.C41",
+   "Z127.C42",
+   "Z127.C43",
+   "Z127.C44",
+   "Z127.C45",
+   "Z127.C46",
+   "Z127.C47",
+   "Z127.Checker",
+   "Z127.Leaves",
+   "Z127.Main",
+   "Z127.Normal",
+   "Z127.Sound"
+  ],
+  "theorems": [
+   "Z127.difference_size_Z127"
+  ]
+ },
+ {
+  "folder": "proofs/independence-c1229-1-6",
+  "library": "Circulant1229",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Circulant1229"
+  ],
+  "theorems": [
+   "Circulant1229.indepNum_eq"
+  ]
+ },
+ {
+  "folder": "proofs/independence-c457-1-3",
+  "library": "Circulant457",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Circulant457"
+  ],
+  "theorems": [
+   "Circulant457.indepNum_C457"
+  ]
+ },
+ {
+  "folder": "proofs/independence-c1009-1-4",
+  "library": "Circulant1009",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Circulant1009"
+  ],
+  "theorems": [
+   "Circulant1009.indepNum_eq"
+  ]
+ },
+ {
+  "folder": "proofs/independence-c1217-1-4",
+  "library": "Circulant1217",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Circulant1217"
+  ],
+  "theorems": [
+   "Circulant1217.indepNum_eq"
+  ]
+ },
+ {
+  "folder": "proofs/domination-c239-1-7",
+  "library": "Circulant239",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Circulant239"
+  ],
+  "theorems": [
+   "Circulant239.dominationNumber_C239"
+  ]
+ },
+ {
+  "folder": "proofs/domination-c241-1-8",
+  "library": "Circulant241",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Circulant241"
+  ],
+  "theorems": [
+   "Circulant241.dominationNumber_eq"
+  ]
+ },
+ {
+  "folder": "proofs/symmetric-binary-rank-counts",
+  "library": "SymmetricRankLogConcave",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "SymmetricRankLogConcave"
+  ],
+  "theorems": [
+   "SymmetricRank.theoremDB_P2598"
+  ]
+ },
+ {
+  "folder": "proofs/toeplitz-determinant-20",
+  "library": "Toeplitz20",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Toeplitz20.Correct",
+   "Toeplitz20.Defs",
+   "Toeplitz20.Factor",
+   "Toeplitz20.Main",
+   "Toeplitz20.Pack",
+   "Toeplitz20.Runs0",
+   "Toeplitz20.Runs1",
+   "Toeplitz20.Runs2",
+   "Toeplitz20.Runs3",
+   "Toeplitz20.Runs4",
+   "Toeplitz20.Runs5",
+   "Toeplitz20.Runs6",
+   "Toeplitz20.Runs7",
+   "Toeplitz20.Tree"
+  ],
+  "theorems": [
+   "Toeplitz20.max_abs_det",
+   "Toeplitz20.unique_maximizer"
+  ]
+ },
+ {
+  "folder": "proofs/hamiltonian-graphs-8",
+  "library": "HamEight",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "HamEight",
+   "HamEight.Count0",
+   "HamEight.Count1",
+   "HamEight.Count2",
+   "HamEight.Count3",
+   "HamEight.Graph",
+   "HamEight.Main",
+   "HamEight.Popcount",
+   "HamEight.Search",
+   "HamEight.Total"
+  ],
+  "theorems": [
+   "HamEight.card_hamiltonian"
+  ]
+ },
+ {
+  "folder": "proofs/affine-orbit-z4-5",
+  "library": "P3606",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "P3606"
+  ],
+  "theorems": [
+   "P3606.p3606"
+  ]
+ },
+ {
+  "folder": "proofs/quintic-cycle-f65537",
+  "library": "Quintic055",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Quintic055"
+  ],
+  "theorems": [
+   "Quintic055.longest_cycle"
+  ]
+ },
+ {
+  "folder": "proofs/quintic-shifts-f101",
+  "library": "Quintic056",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Quintic056",
+   "Quintic056.Basic",
+   "Quintic056.Data",
+   "Quintic056.Main"
+  ],
+  "theorems": [
+   "Quintic056.max_N_eq_29"
+  ]
+ },
+ {
+  "folder": "proofs/anticommuting-f3",
+  "library": "AnticommutingF3",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "AnticommutingF3"
+  ],
+  "theorems": [
+   "AnticommutingF3.theoremdb_P3590"
+  ]
+ },
+ {
+  "folder": "proofs/sparsest-idempotent-c31",
+  "library": "SparsestIdempotent",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "SparsestIdempotent"
+  ],
+  "theorems": [
+   "SparsestIdempotent.minimum_support"
+  ]
+ },
+ {
+  "folder": "proofs/dirichlet-poincare-two-moments",
+  "library": "DirichletPoincare",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "DirichletPoincare",
+   "DirichletPoincare.Bound",
+   "DirichletPoincare.Certificate",
+   "DirichletPoincare.Closure",
+   "DirichletPoincare.Density",
+   "DirichletPoincare.Fourier",
+   "DirichletPoincare.Main",
+   "DirichletPoincare.Minimiser",
+   "DirichletPoincare.Root",
+   "DirichletPoincare.Series"
+  ],
+  "theorems": [
+   "DirichletPoincare.sharp_constant"
+  ]
+ },
+ {
+  "folder": "proofs/zero-sum-free-sphere-f7",
+  "library": "Sphere7",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Sphere7",
+   "Sphere7.Basic",
+   "Sphere7.Main",
+   "Sphere7.Search",
+   "Sphere7.SearchA",
+   "Sphere7.SearchB"
+  ],
+  "theorems": [
+   "Sphere7.max_zeroSumFree_sphere"
+  ]
+ },
+ {
+  "folder": "proofs/magic-square-primes-11426",
+  "library": "PrimeMagic11426",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "PrimeMagic11426"
+  ],
+  "theorems": [
+   "PrimeMagic11426.exists_magic_square"
+  ]
+ },
+ {
+  "folder": "proofs/spanning-trees-circulant-101",
+  "library": "Circulant101",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Circulant101",
+   "Circulant101.Chunks1",
+   "Circulant101.Chunks2",
+   "Circulant101.Chunks3",
+   "Circulant101.Chunks4",
+   "Circulant101.CosTable",
+   "Circulant101.Exact",
+   "Circulant101.Main",
+   "Circulant101.MatrixTree",
+   "Circulant101.Search",
+   "Circulant101.SearchSound",
+   "Circulant101.Spectrum"
+  ],
+  "theorems": [
+   "Circulant101.isGreatest_numSpanningTrees"
+  ]
+ },
+ {
+  "folder": "proofs/three-point-quadrature",
+  "library": "ThreePointQuadrature",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "ThreePointQuadrature"
+  ],
+  "theorems": [
+   "ThreePointQuadrature.theoremdb_P2518"
+  ]
+ },
+ {
+  "folder": "proofs/threshold-3-of-6-circuits",
+  "library": "Threshold63",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Threshold63"
+  ],
+  "theorems": [
+   "Threshold63.theoremdb_P2602"
+  ]
+ },
+ {
+  "folder": "proofs/lyndon-superstring-8",
+  "library": "Lyndon066",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Lyndon066"
+  ],
+  "theorems": [
+   "Lyndon066.shortest_superstring_lyndon_eight"
+  ]
+ },
+ {
+  "folder": "proofs/spanning-tree-leaves-grid",
+  "library": "GridLeaves",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "GridLeaves",
+   "GridLeaves.Basic",
+   "GridLeaves.Grid",
+   "GridLeaves.Table"
+  ],
+  "theorems": [
+   "GridLeaves.expected_leaves"
+  ]
+ },
+ {
+  "folder": "proofs/nonagon-tree-dilation",
+  "library": "NonagonTreeDilation",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "NonagonTreeDilation"
+  ],
+  "theorems": [
+   "NonagonTree.nonagon_min_dilation"
+  ]
+ },
+ {
+  "folder": "proofs/discrete-markov-degree-12",
+  "library": "DiscreteMarkov069",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "DiscreteMarkov069"
+  ],
+  "theorems": [
+   "DiscreteMarkov069.isGreatest_M"
+  ]
+ },
+ {
+  "folder": "proofs/difference-multiplicity-z100",
+  "library": "Z100",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Z100",
+   "Z100.Basic",
+   "Z100.Cert1",
+   "Z100.Cert2",
+   "Z100.Lift",
+   "Z100.Main",
+   "Z100.Proof",
+   "Z100.Search",
+   "Z100.Stage1",
+   "Z100.Stage2",
+   "Z100.Stage3p0",
+   "Z100.Stage3p1",
+   "Z100.Stage3p2",
+   "Z100.Stage3p3",
+   "Z100.Stage3p4",
+   "Z100.Stage3p5",
+   "Z100.Stage3p6",
+   "Z100.Tables"
+  ],
+  "theorems": [
+   "Z100.theoremDB_P2624",
+   "Z100.maximum_is_13"
+  ]
+ },
+ {
+  "folder": "proofs/knight-domination-3xn",
+  "library": "Knight073",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Knight073"
+  ],
+  "theorems": [
+   "Knight073.knight_domination_period_six"
+  ]
+ },
+ {
+  "folder": "proofs/lee-rips-7x7-torus",
+  "library": "LeeRips074",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "LeeRips074"
+  ],
+  "theorems": [
+   "leeRips_seven"
+  ]
+ },
+ {
+  "folder": "proofs/five-distance-grid-10",
+  "library": "FiveDist",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "FiveDist.Correct",
+   "FiveDist.Defs",
+   "FiveDist.Main",
+   "FiveDist.Runs0",
+   "FiveDist.Runs1",
+   "FiveDist.Runs2",
+   "FiveDist.Runs3",
+   "FiveDist.Table"
+  ],
+  "theorems": [
+   "FiveDist.largest_five_distance_subset"
+  ]
+ },
+ {
+  "folder": "proofs/no-adjacent-consecutive",
+  "library": "NoAdjacentConsecutive",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "NoAdjacentConsecutive"
+  ],
+  "theorems": [
+   "NoAdjacentConsecutive.theoremDB_P2536"
+  ]
+ },
+ {
+  "folder": "proofs/ternary-self-orthogonal-14",
+  "library": "Ternary14",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Ternary14"
+  ],
+  "theorems": [
+   "Ternary14.isGreatest_dimension"
+  ]
+ },
+ {
+  "folder": "proofs/ternary-subset-sums-unimodal",
+  "library": "Ternary095",
+  "section": "TheoremDB problems",
+  "partial": false,
+  "modules": [
+   "Ternary095",
+   "Ternary095.Analytic",
+   "Ternary095.Defs",
+   "Ternary095.Finite",
+   "Ternary095.Main"
+  ],
+  "theorems": [
+   "Ternary095.unimodal_iff"
+  ]
+ },
+ {
+  "folder": "proofs/laplacian-snn-partial",
+  "library": "LaplacianSnn",
+  "section": "Partial results",
+  "partial": true,
+  "modules": [
+   "LaplacianSnn.Basic",
+   "LaplacianSnn.Compare",
+   "LaplacianSnn.DegThree",
+   "LaplacianSnn.DegTwo",
+   "LaplacianSnn.DegTwoMax",
+   "LaplacianSnn.Eigensimple",
+   "LaplacianSnn.Elementary",
+   "LaplacianSnn.Extreme",
+   "LaplacianSnn.Far",
+   "LaplacianSnn.Grounded",
+   "LaplacianSnn.Main",
+   "LaplacianSnn.Numeric",
+   "LaplacianSnn.Spectrum",
+   "LaplacianSnn.Star"
+  ],
+  "theorems": [
+   "laplacian_Snn_except_nine"
+  ]
+ },
+ {
+  "folder": "proofs/sun-3-5-partial",
+  "library": "Sun35",
+  "section": "Partial results",
+  "partial": true,
+  "modules": [
+   "Sun35",
+   "Sun35.Lift",
+   "Sun35.Main",
+   "Sun35.Recurrence",
+   "Sun35.Small"
+  ],
+  "theorems": [
+   "Sun35.conjecture_3_5_lt"
+  ]
+ },
+ {
+  "folder": "proofs/sun-3-6-partial",
+  "library": "Sun093",
+  "section": "Partial results",
+  "partial": true,
+  "modules": [
+   "Sun093"
+  ],
+  "theorems": [
+   "Sun093.sun_conjecture_3_6_lt"
+  ]
+ },
+ {
+  "folder": "proofs/sun-3-7-partial",
+  "library": "Sun37",
+  "section": "Partial results",
+  "partial": true,
+  "modules": [
+   "Sun37",
+   "Sun37.Defs",
+   "Sun37.Lemmas",
+   "Sun37.Main",
+   "Sun37.Primes",
+   "Sun37.Tables"
+  ],
+  "theorems": [
+   "Sun37.sun37_lt"
+  ]
+ },
+ {
+  "folder": "proofs/cylinder-fi2-partial",
+  "library": "Cyl17",
+  "section": "Partial results",
+  "partial": true,
+  "modules": [
+   "Cyl17"
+  ],
+  "theorems": [
+   "Cyl17.not_split"
+  ]
+ }
+]
